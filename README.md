@@ -107,6 +107,39 @@ G D G      X = minecraft:diamond
 | damage | `radiationDamageTypes` | 7 типов `hbm:` | список radiation damage type id |
 | detection | `irradiatedZoneRadPerSecond` / `irradiatedPlayerRadBuffer` / `drainCheckIntervalTicks` | 0.001 / 0.001 / 20 | порог и период доп. расхода в зоне |
 
+## Настройка Draconic Evolution (нужна для Chaotic-модулей)
+
+Chaotic-модули жрут 50M / 100M RF/тик, а стоковые лимиты DE намного меньше: `chaotic_energy` — 64M
+ёмкости и 1,024,000 transfer, `chaotic_energy_link` — 128,000 OP/тик, да ещё активация ссылки стоит 64M
+и списывается из энергии самого нагрудника (он не успевает её накопить и линк не запускается).
+Поэтому в `config/brandon3055/ModuleStats.cfg` (и на клиенте, и на сервере) нужно включить override:
+
+```cfg
+"draconicevolution:chaotic_energy" {
+    B:"override"=true
+    L:"capacity"=64000000000
+    L:"transfer"=1024000000
+}
+
+"draconicevolution:chaotic_energy_link" {
+    B:"override"=true
+    L:"activation"=0
+    L:"operation"=8192
+    L:"transfer"=500000000
+    B:"dimensional"=true
+}
+```
+
+Что это даёт:
+- один Chaotic Energy Module (64B ёмкости, 1.024B transfer) держит запас на ~426 сек работы
+  Chaotic Digamma Shield (100M/тик) или ~1280 сек Chaotic Radiation Shield (50M/тик);
+- один Chaotic Energy Link передаёт из Energy Core до 500M OP/тик и активируется сразу (`activation=0`),
+  чего хватает на оба Chaotic-модуля одновременно (150M/тик) с запасом;
+- заряжать нагрудник конденсатором/другими модами тоже реально: приём ограничен `transfer` энерго-модуля.
+
+Draconic Radiation Shield (40k RF/тик) работает и на стоковых настройках DE. Если не хочется править DE,
+уменьшите `chaoticRadModuleEnergyPerTick` / `chaoticDigammaModuleEnergyPerTick` в `draconicntm-common.toml`.
+
 ## Сборка
 
 ```bash
@@ -124,6 +157,8 @@ ModDevGradle 2.0.152, NeoForge 21.1.266. DE / BrandonsCore / NTM / CCL / Curios 
    `curios [9.0.0,)` — опционально.
 3. При обновлении с 1.1.0 старые ключи `baseDigamma*`, `moduleBonus*` и `moduleDigammaBonus*` из конфига можно удалить —
    они больше не используются; Wyvern/Draconic Digamma, Wyvern Radiation и Chaotic Large Digamma Shield удалены.
+4. Для Chaotic-модулей поправьте `config/brandon3055/ModuleStats.cfg` по разделу выше (иначе энергии нагрудника
+   не хватит даже на запуск Energy Link).
 
 ## Ограничения
 
