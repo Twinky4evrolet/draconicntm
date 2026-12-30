@@ -59,10 +59,7 @@ public final class RadProtectionHandler {
         float absorbed = original - reduced;
         long cost = Math.round(absorbed * AddonConfig.get(AddonConfig.ENERGY_PER_DAMAGE, 25L));
         if (cost > 0 && !(entity instanceof Player player && player.getAbilities().instabuild)) {
-            IOPStorage storage = DECompat.getEnergy(chest);
-            if (storage != null) {
-                storage.extractOP(Math.min(cost, storage.getOPStored()), false);
-            }
+            drainEnergy(chest, cost);
         }
     }
 
@@ -122,7 +119,10 @@ public final class RadProtectionHandler {
         if (stored <= 0L) {
             return;
         }
-        storage.extractOP(Math.min(amount, stored), false);
+        // DE modular armor exposes its OP storage as receive-only (CapabilityOP.ITEM -> ModularOPStorage),
+        // so extractOP() always returns 0. DE itself drains armor energy via modifyEnergyStored(-amount),
+        // which bypasses the receive-only guard and writes the new value back into the item component.
+        storage.modifyEnergyStored(-Math.min(amount, stored));
     }
 
     private static boolean isNtmDamage(DamageSource source) {
