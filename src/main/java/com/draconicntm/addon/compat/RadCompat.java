@@ -73,14 +73,24 @@ public final class RadCompat {
         long minEnergy = AddonConfig.get(AddonConfig.MIN_ENERGY_FOR_PROTECTION, 200L);
         boolean powered = storage != null && stored >= minEnergy;
 
-        double total = Math.min(base + moduleBonus, AddonConfig.get(AddonConfig.MAX_TOTAL_RESISTANCE, 3.0D));
-
-        // Chaotic chestpiece + Chaotic radiation shield module = 100% radiation protection.
-        if (data != null && data.chaoticRadModules() > 0
-                && hostTechLevel(chestpiece) == TechLevel.CHAOTIC
-                && AddonConfig.get(AddonConfig.CHAOTIC_FULL_RAD_IMMUNITY, true)) {
-            total = FULL_IMMUNITY_RESISTANCE;
+        double maxTotal = AddonConfig.get(AddonConfig.MAX_TOTAL_RESISTANCE, 3.0D);
+        boolean hasChaoticRad = data != null && data.chaoticRadModules() > 0;
+        double total;
+        if (hasChaoticRad) {
+            if (AddonConfig.get(AddonConfig.CHAOTIC_FULL_RAD_IMMUNITY, true)) {
+                // Chaotic Radiation Shield module = full 100% radiation immunity on any chestpiece.
+                outTotal[0] = FULL_IMMUNITY_RESISTANCE;
+                return powered;
+            }
+            total = base + moduleBonus;
+        } else if (moduleBonus > 0.0D) {
+            // Draconic Radiation Shield raises protection to its own level (95% = resistance 1.30103)
+            // regardless of the chestpiece tier; the base of a better chestpiece is never lowered.
+            total = Math.max(base, moduleBonus);
+        } else {
+            total = base;
         }
+        total = Math.min(total, maxTotal);
 
         outTotal[0] = Math.max(0.0D, total);
         return powered;
@@ -100,13 +110,15 @@ public final class RadCompat {
         };
     }
 
-    /** Potential digamma resistance (0..1) of the chestpiece + digamma modules, before energy. */
+    /**
+     * Potential digamma resistance (0..1) of the chestpiece + digamma modules, before energy.
+     * DE chestpieces have no innate digamma resistance: only digamma shield modules grant it.
+     */
     public static double rawDigammaResistance(ItemStack chestpiece) {
-        double base = baseDigammaResistance(chestpiece);
         RadData data = DECompat.getRadModuleData(chestpiece);
         double moduleBonus = data == null ? 0.0D : data.digammaResistance();
         double max = AddonConfig.get(AddonConfig.MAX_DIGAMMA_RESISTANCE, 1.0D);
-        return Math.max(0.0D, Math.min(base + moduleBonus, Math.max(0.0D, Math.min(1.0D, max))));
+        return Math.max(0.0D, Math.min(moduleBonus, Math.max(0.0D, Math.min(1.0D, max))));
     }
 
     /** Effective digamma resistance (0..1) of the given chestpiece, taking energy into account. */
@@ -138,20 +150,6 @@ public final class RadCompat {
             }
             return 0.0D;
         }
-    }
-
-    /** Config-driven base digamma resistance for the tier of the given chestpiece. */
-    public static double baseDigammaResistance(ItemStack chestpiece) {
-        TechLevel techLevel = hostTechLevel(chestpiece);
-        if (techLevel == null) {
-            return 0.0D;
-        }
-        return switch (techLevel) {
-            case WYVERN -> AddonConfig.get(AddonConfig.BASE_DIGAMMA_WYVERN, 0.5D);
-            case DRACONIC -> AddonConfig.get(AddonConfig.BASE_DIGAMMA_DRACONIC, 0.65D);
-            case CHAOTIC -> AddonConfig.get(AddonConfig.BASE_DIGAMMA_CHAOTIC, 0.8D);
-            default -> 0.0D;
-        };
     }
 
     /** Whether the chestpiece currently has enough energy for active protection. */

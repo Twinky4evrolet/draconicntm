@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "draconicntm:item_enriched_dragon_core"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CCC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicntm:item_crystalline_dragon_core"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "draconicntm:item_ascendant_dragon_core"
+    },
+    "B": {
+      "item": "draconicntm:item_draconic_nexus"
+    }
+  },
+  "pattern": [
+    "AAA",
+    " B ",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicntm:item_digamma_core"
+  }
+}

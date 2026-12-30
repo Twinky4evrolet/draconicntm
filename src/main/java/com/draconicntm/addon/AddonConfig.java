@@ -19,26 +19,22 @@ public final class AddonConfig {
     public static final ModConfigSpec.DoubleValue BASE_WYVERN;
     public static final ModConfigSpec.DoubleValue BASE_DRACONIC;
     public static final ModConfigSpec.DoubleValue BASE_CHAOTIC;
-    public static final ModConfigSpec.DoubleValue MODULE_BONUS_WYVERN;
-    public static final ModConfigSpec.DoubleValue MODULE_BONUS_DRACONIC;
-    public static final ModConfigSpec.DoubleValue MODULE_BONUS_CHAOTIC;
+    public static final ModConfigSpec.DoubleValue DRACONIC_MODULE_BONUS;
     public static final ModConfigSpec.DoubleValue MAX_MODULE_BONUS;
     public static final ModConfigSpec.DoubleValue MAX_TOTAL_RESISTANCE;
     public static final ModConfigSpec.BooleanValue CHAOTIC_FULL_RAD_IMMUNITY;
     public static final ModConfigSpec.DoubleValue NO_ENERGY_RESISTANCE_SCALE;
 
     // --- digamma ----------------------------------------------------------
-    public static final ModConfigSpec.DoubleValue BASE_DIGAMMA_WYVERN;
-    public static final ModConfigSpec.DoubleValue BASE_DIGAMMA_DRACONIC;
-    public static final ModConfigSpec.DoubleValue BASE_DIGAMMA_CHAOTIC;
-    public static final ModConfigSpec.DoubleValue MODULE_DIGAMMA_BONUS_WYVERN;
-    public static final ModConfigSpec.DoubleValue MODULE_DIGAMMA_BONUS_DRACONIC;
-    public static final ModConfigSpec.DoubleValue MODULE_DIGAMMA_BONUS_CHAOTIC;
+    public static final ModConfigSpec.DoubleValue CHAOTIC_DIGAMMA_BONUS;
     public static final ModConfigSpec.DoubleValue MAX_DIGAMMA_RESISTANCE;
 
     // --- energy -----------------------------------------------------------
     public static final ModConfigSpec.LongValue MIN_ENERGY_FOR_PROTECTION;
     public static final ModConfigSpec.LongValue ENERGY_PER_SECOND;
+    public static final ModConfigSpec.LongValue RAD_MODULE_ENERGY_PER_TICK;
+    public static final ModConfigSpec.LongValue CHAOTIC_RAD_MODULE_ENERGY_PER_TICK;
+    public static final ModConfigSpec.LongValue CHAOTIC_DIGAMMA_MODULE_ENERGY_PER_TICK;
     public static final ModConfigSpec.LongValue ENERGY_PER_DAMAGE;
 
     // --- NTM damage -------------------------------------------------------
@@ -62,39 +58,28 @@ public final class AddonConfig {
                 .defineInRange("baseDraconic", 0.7D, 0.0D, 10.0D);
         BASE_CHAOTIC = b.comment("Base resistance of a worn Chaotic chestpiece.")
                 .defineInRange("baseChaotic", 1.1D, 0.0D, 10.0D);
-        MODULE_BONUS_WYVERN = b.comment("Resistance added by each installed Wyvern Radiation Shield module.")
-                .defineInRange("moduleBonusWyvern", 0.3D, 0.0D, 10.0D);
-        MODULE_BONUS_DRACONIC = b.comment("Resistance added by each installed Draconic Radiation Shield module.")
-                .defineInRange("moduleBonusDraconic", 0.5D, 0.0D, 10.0D);
-        MODULE_BONUS_CHAOTIC = b.comment("Resistance added by each installed Chaotic Radiation Shield module.")
-                .defineInRange("moduleBonusChaotic", 0.9D, 0.0D, 10.0D);
-        MAX_MODULE_BONUS = b.comment("Upper limit for the summed bonus of all installed rad shield modules.")
+        DRACONIC_MODULE_BONUS = b.comment("Radiation resistance granted by the Draconic Radiation Shield module.",
+                                         "The module raises the chestpiece protection to this level on any tier:",
+                                         "1.30103 = 95% of incoming radiation blocked (NTM scales dose by 10^-resistance).")
+                .defineInRange("draconicModuleBonus", 1.30103D, 0.0D, 10.0D);
+        MAX_MODULE_BONUS = b.comment("Upper limit for the bonus of a non-chaotic rad shield module.")
                 .defineInRange("maxModuleBonus", 1.5D, 0.0D, 10.0D);
         MAX_TOTAL_RESISTANCE = b.comment("Upper limit for the total resistance added by this addon (base + modules).",
                                          "The total resistance shown by the NTM geiger can still be higher from NTM gear itself.")
                 .defineInRange("maxTotalResistance", 3.0D, 0.0D, 100.0D);
-        CHAOTIC_FULL_RAD_IMMUNITY = b.comment("When a Chaotic chestpiece has a Chaotic Radiation Shield module installed and is powered,",
-                                              "radiation protection becomes full 100% (dose multiplier effectively zero).")
+        CHAOTIC_FULL_RAD_IMMUNITY = b.comment("When a (powered) chestpiece has a Chaotic Radiation Shield module installed,",
+                                              "radiation protection becomes full 100% on any chestpiece tier (dose multiplier effectively zero).")
                 .define("chaoticFullRadImmunity", true);
         NO_ENERGY_RESISTANCE_SCALE = b.comment("Multiplier for base + module resistance when the chestpiece has less energy than minEnergyForProtection.",
                                                "0.0 = radiation protection turns off completely without energy, 1.0 = always fully active.")
                 .defineInRange("noEnergyResistanceScale", 0.0D, 0.0D, 1.0D);
         b.pop();
 
-        b.comment("NTM digamma resistance: fraction of incoming digamma removed (0.8 = 80% less digamma).",
-                  "Applied to every digamma gain from NTM (hazards, contamination, direct sources).").push("digamma");
-        BASE_DIGAMMA_WYVERN = b.comment("Base digamma resistance of a worn Wyvern chestpiece (0.5 = 50%).")
-                .defineInRange("baseDigammaWyvern", 0.5D, 0.0D, 1.0D);
-        BASE_DIGAMMA_DRACONIC = b.comment("Base digamma resistance of a worn Draconic chestpiece (0.65 = 65%).")
-                .defineInRange("baseDigammaDraconic", 0.65D, 0.0D, 1.0D);
-        BASE_DIGAMMA_CHAOTIC = b.comment("Base digamma resistance of a worn Chaotic chestpiece (0.8 = 80%).")
-                .defineInRange("baseDigammaChaotic", 0.8D, 0.0D, 1.0D);
-        MODULE_DIGAMMA_BONUS_WYVERN = b.comment("Digamma resistance added by each Wyvern Digamma Shield module (0.1 = +10%).")
-                .defineInRange("moduleDigammaBonusWyvern", 0.1D, 0.0D, 1.0D);
-        MODULE_DIGAMMA_BONUS_DRACONIC = b.comment("Digamma resistance added by each Draconic Digamma Shield module (0.15 = +15%).")
-                .defineInRange("moduleDigammaBonusDraconic", 0.15D, 0.0D, 1.0D);
-        MODULE_DIGAMMA_BONUS_CHAOTIC = b.comment("Digamma resistance added by each Chaotic Digamma Shield module (0.2 = +20%).")
-                .defineInRange("moduleDigammaBonusChaotic", 0.2D, 0.0D, 1.0D);
+        b.comment("NTM digamma resistance comes ONLY from the Chaotic Digamma Shield module: worn DE chestpieces",
+                  "have no innate digamma resistance (base = 0) and no other digamma modules exist.",
+                  "Fraction of incoming digamma removed (1.0 = 100% immunity).").push("digamma");
+        CHAOTIC_DIGAMMA_BONUS = b.comment("Digamma resistance of the Chaotic Digamma Shield module (1.0 = 100% immunity).")
+                .defineInRange("chaoticDigammaBonus", 1.0D, 0.0D, 1.0D);
         MAX_DIGAMMA_RESISTANCE = b.comment("Upper limit for total digamma resistance (1.0 = full immunity).")
                 .defineInRange("maxDigammaResistance", 1.0D, 0.0D, 1.0D);
         b.pop();
@@ -104,6 +89,15 @@ public final class AddonConfig {
                 .defineInRange("minEnergyForProtection", 200L, 0L, Long.MAX_VALUE);
         ENERGY_PER_SECOND = b.comment("OP drained per second while the player stands in an irradiated area / carries rads and protection is active.")
                 .defineInRange("energyPerSecondWhileIrradiated", 40L, 0L, Long.MAX_VALUE);
+        RAD_MODULE_ENERGY_PER_TICK = b.comment("OP/RF drained per tick by the Draconic Radiation Shield module.",
+                                              "Paid ALWAYS while worn (not only in irradiated areas).")
+                .defineInRange("radModuleEnergyPerTick", 40000L, 0L, Long.MAX_VALUE);
+        CHAOTIC_RAD_MODULE_ENERGY_PER_TICK = b.comment("OP/RF drained per tick by the Chaotic Radiation Shield module.",
+                                                       "Paid ALWAYS while worn (not only in irradiated areas).")
+                .defineInRange("chaoticRadModuleEnergyPerTick", 50000000L, 0L, Long.MAX_VALUE);
+        CHAOTIC_DIGAMMA_MODULE_ENERGY_PER_TICK = b.comment("OP/RF drained per tick by the Chaotic Digamma Shield module.",
+                                                           "Paid ALWAYS while worn (not only in irradiated areas).")
+                .defineInRange("chaoticDigammaModuleEnergyPerTick", 100000000L, 0L, Long.MAX_VALUE);
         ENERGY_PER_DAMAGE = b.comment("OP drained per point of NTM damage absorbed by the chestpiece damage handler.")
                 .defineInRange("energyPerDamagePointAbsorbed", 25L, 0L, Long.MAX_VALUE);
         b.pop();

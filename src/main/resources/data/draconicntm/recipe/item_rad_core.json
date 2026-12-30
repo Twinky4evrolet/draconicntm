@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "draconicntm:item_draconic_nexus"
+    },
+    "B": {
+      "item": "draconicntm:item_draconic_singularity"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "B B",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicntm:item_rad_core"
+  }
+}

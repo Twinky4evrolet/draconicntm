@@ -5,6 +5,7 @@ import com.draconicntm.addon.AddonConfig;
 import com.draconicntm.addon.compat.DECompat;
 import com.draconicntm.addon.compat.NtmCompat;
 import com.draconicntm.addon.compat.RadCompat;
+import com.draconicntm.addon.modules.RadData;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -65,7 +66,11 @@ public final class RadProtectionHandler {
         }
     }
 
-    /** Entity tick: while actively shielding an irradiated player, drain energy per interval. */
+    /**
+     * Entity tick: installed Rad / Digamma Shield modules consume energy EVERY tick while
+     * the chestpiece is worn, regardless of whether the player is currently irradiated.
+     * The legacy per-second irradiated-area drain is applied on top of that.
+     */
     @SubscribeEvent
     public static void onEntityTickPost(EntityTickEvent.Post event) {
         Entity raw = event.getEntity();
@@ -76,12 +81,20 @@ public final class RadProtectionHandler {
                 || !(player.level() instanceof ServerLevel level)) {
             return;
         }
-        int interval = Math.max(1, AddonConfig.get(AddonConfig.DRAIN_CHECK_INTERVAL_TICKS, 20));
-        if (player.tickCount % interval != 0) {
+        ItemStack chest = DECompat.getWornChestpiece(player);
+        if (chest.isEmpty()) {
             return;
         }
-        ItemStack chest = DECompat.getWornChestpiece(player);
-        if (chest.isEmpty() || !RadCompat.isPowered(chest)) {
+        RadData data = DECompat.getRadModuleData(chest);
+        if (data != null) {
+            long moduleUpkeep = data.radEnergyPerTick() + data.digammaEnergyPerTick();
+            if (moduleUpkeep > 0L) {
+                drainEnergy(chest, moduleUpkeep);
+            }
+        }
+
+        int interval = Math.max(1, AddonConfig.get(AddonConfig.DRAIN_CHECK_INTERVAL_TICKS, 20));
+        if (player.tickCount % interval != 0 || !RadCompat.isPowered(chest)) {
             return;
         }
 
@@ -93,14 +106,23 @@ public final class RadProtectionHandler {
             return; // nothing to protect from right now
         }
 
-        long drain = AddonConfig.get(AddonConfig.ENERGY_PER_SECOND, 40L) * interval / 20L;
-        if (drain <= 0) {
+        long upkeep = AddonConfig.get(AddonConfig.ENERGY_PER_SECOND, 40L) * interval / 20L;
+        drainEnergy(chest, upkeep);
+    }
+
+    private static void drainEnergy(ItemStack chest, long amount) {
+        if (amount <= 0L) {
             return;
         }
         IOPStorage storage = DECompat.getEnergy(chest);
-        if (storage != null) {
-            storage.extractOP(Math.min(drain, storage.getOPStored()), false);
+        if (storage == null) {
+            return;
         }
+        long stored = storage.getOPStored();
+        if (stored <= 0L) {
+            return;
+        }
+        storage.extractOP(Math.min(amount, stored), false);
     }
 
     private static boolean isNtmDamage(DamageSource source) {

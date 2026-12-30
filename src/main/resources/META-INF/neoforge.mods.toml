@@ -4,15 +4,16 @@ license="MIT"
 
 [[mods]]
 modId="draconicntm"
-version="1.1.0"
+version="1.2.0"
 displayName="Draconic NTM: Rad Shielding"
 authors="draconicntm addon team"
 description='''Compatibility addon between Draconic Evolution and NTM: Decentralized Edition (hbm).
 
-- DE chestpieces gain NTM radiation resistance (energy aware, configurable), works in vanilla and Curios slots.
+- DE chestpieces gain NTM radiation resistance (per-tier base, energy aware, configurable), works in vanilla and Curios slots.
 - Chaotic chestpiece + Chaotic Radiation Shield module = 100% radiation protection.
-- DE chestpieces gain NTM digamma resistance + Wyvern / Draconic / Chaotic Digamma Shield modules.
-- Adds Wyvern / Draconic / Chaotic Radiation Shield modules for the DE module grid.
+- Radiation Shield modules (Wyvern / Draconic / Chaotic) drain 40,000 RF/t each, always while worn.
+- DE chestpieces have NO innate digamma resistance. Wyvern / Draconic / Chaotic Digamma Shield modules grant +10% / +15% / +20% each and drain 250,000 RF/t each, always while worn. 5 Chaotic modules = 100%.
+- Chaotic Large Digamma Shield (2x2 module, crafted from 5 Chaotic Digamma Shields) grants 100% digamma protection and drains 1,000,000 RF/t, always while worn.
 - NTM damage sources are reduced while the chestpiece has energy, draining OP per point absorbed.'''
 
 [[mixins]]

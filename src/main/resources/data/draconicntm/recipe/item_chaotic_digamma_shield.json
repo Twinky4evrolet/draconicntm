@@ -2,27 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "minecraft:netherite_ingot"
-    },
-    "A": {
-      "item": "draconicntm:item_draconic_digamma_shield"
-    },
-    "B": {
+    "C": {
       "item": "draconicevolution:chaotic_core"
     },
-    "I": {
-      "item": "minecraft:sculk_shrieker"
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "D": {
+      "item": "draconicntm:item_digamma_core"
     }
   },
   "pattern": [
-    "#I#",
-    "ABA",
-    "#I#"
+    "CNC",
+    "NDN",
+    "CNC"
   ],
   "result": {
     "count": 1,
     "id": "draconicntm:item_chaotic_digamma_shield"
   }
 }
-

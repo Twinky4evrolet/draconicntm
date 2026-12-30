@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Generates 16x16 module textures for the draconicntm addon.
+"""Generates 16x16 textures for the draconicntm addon.
 
-Radiation modules: dark "chip" with a tier-coloured border and a yellow radiation
-trefoil. Digamma modules: same chip with a green/teal biohazard-style trefoil.
+* module/  : dark "chip" with a tier-coloured border and a trefoil
+             (radiation = yellow, digamma = green).
+* item/    : orb sprites for the crafting cores (Dragon Core chain, Radiation Core,
+             Digamma Core).
 Pure-python PNG writer (no external deps).
 """
 import struct
@@ -10,16 +12,15 @@ import zlib
 import math
 import os
 
-OUT_DIR = os.path.join(os.path.dirname(__file__), '..', 'src', 'main', 'resources',
-                       'assets', 'draconicntm', 'textures', 'module')
+BASE_DIR = os.path.join(os.path.dirname(__file__), '..', 'src', 'main', 'resources',
+                        'assets', 'draconicntm', 'textures')
+OUT_DIR = os.path.join(BASE_DIR, 'module')
+ITEM_DIR = os.path.join(BASE_DIR, 'item')
 
 # border low/high RGB
 TIERS = {
-    'wyvern_rad_shield': (0x2c, 0x54, 0xa8, 0x7d, 0xa2, 0xe8),
     'draconic_rad_shield': (0xa8, 0x6e, 0x1c, 0xf0, 0xc0, 0x50),
     'chaotic_rad_shield': (0x6c, 0x2f, 0xa8, 0xb5, 0x6d, 0xf0),
-    'wyvern_digamma_shield': (0x1c, 0x7a, 0x6a, 0x56, 0xd6, 0xb8),
-    'draconic_digamma_shield': (0x1c, 0x8a, 0x3a, 0x62, 0xe8, 0x7c),
     'chaotic_digamma_shield': (0x7a, 0x1c, 0x7a, 0xe0, 0x6c, 0xd0),
 }
 
@@ -29,6 +30,23 @@ RAD_LIGHT = (0xf2, 0xd2, 0x1e, 255)
 RAD_DARK = (0x9a, 0x84, 0x0e, 255)
 DIGAMMA_LIGHT = (0x7d, 0xf2, 0x8c, 255)
 DIGAMMA_DARK = (0x2c, 0x8a, 0x4a, 255)
+
+BLACK = (0, 0, 0, 255)
+WHITE = (255, 255, 255, 255)
+
+# Core orbs: name -> (base, highlight, gem, ring or None)
+CORES = {
+    'item_dragon_core':            ((0x3a, 0x2f, 0x9a), (0x8f, 0x8a, 0xf0), (0x6c, 0xe8, 0xe0), None),
+    'item_dense_dragon_core':      ((0x4a, 0x24, 0xa8), (0xa6, 0x7c, 0xf5), (0x8a, 0xf0, 0xe8), (0x7c, 0x6c, 0xd8)),
+    'item_compressed_dragon_core': ((0x5c, 0x1a, 0xa8), (0xc0, 0x6c, 0xf0), (0xb0, 0xf0, 0xff), (0x9c, 0x5c, 0xe0)),
+    'item_enriched_dragon_core':   ((0x78, 0x16, 0x9c), (0xe0, 0x60, 0xe8), (0xff, 0xd8, 0x70), (0xc0, 0x4c, 0xd0)),
+    'item_crystalline_dragon_core': ((0x96, 0x14, 0x80), (0xf5, 0x5c, 0xd0), (0xff, 0xe8, 0xa0), (0xe0, 0x48, 0xc0)),
+    'item_draconic_singularity':   ((0x24, 0x16, 0x52), (0x8a, 0x5c, 0xff), (0x7c, 0xf5, 0xff), (0x5c, 0x3c, 0xff)),
+    'item_draconic_nexus':         ((0x6a, 0x3a, 0x08), (0xff, 0xb0, 0x30), (0xff, 0xf0, 0x90), (0xff, 0xc8, 0x48)),
+    'item_ascendant_dragon_core':  ((0x9a, 0x6a, 0x10), (0xff, 0xe0, 0x70), (0x9c, 0xff, 0xff), (0xff, 0xf0, 0xa0)),
+    'item_rad_core':               ((0x8a, 0x6a, 0x10), (0xff, 0xd8, 0x40), (0x2a, 0x26, 0x10), (0xf2, 0xd2, 0x1e)),
+    'item_digamma_core':           ((0x1c, 0x6a, 0x3a), (0x6c, 0xf0, 0x8c), (0xf0, 0x6c, 0xd0), (0x3c, 0xc0, 0x6c)),
+}
 
 
 def write_png(path, w, h, rgba):
@@ -62,7 +80,12 @@ def border_color(tier, x, y):
 
 
 def mix(a, b, t):
+    t = max(0.0, min(1.0, t))
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(4))
+
+
+def rgb(c):
+    return (c[0], c[1], c[2], 255)
 
 
 def in_wedge(x, y, cx, cy, r0, r1, center_deg, half_width_deg):
@@ -109,27 +132,60 @@ def gen(name, tier, trefoil, trefoil_dk):
                 img[y][x] = border_color(tier, x, y)
             else:
                 shade = 0.12 if y <= 5 else (0.0 if y <= 11 else 0.10)
-                img[y][x] = mix(PANEL, (255, 255, 255, 255), shade * 0.5) if y <= 5 else mix(PANEL, (0, 0, 0, 255), shade)
-    flat = b''.join(bytes(v) for row in img for v in row)
-    return flat
+                img[y][x] = mix(PANEL, WHITE, shade * 0.5) if y <= 5 else mix(PANEL, BLACK, shade)
+    return b''.join(bytes(v) for row in img for v in row)
+
+
+def gen_orb(base, hi, gem, ring=None):
+    """16x16 glowing orb with a diamond-shaped gem in the middle."""
+    base = rgb(base)
+    hi = rgb(hi)
+    gem = rgb(gem)
+    ring = rgb(ring) if ring is not None else None
+    img = [[None] * 16 for _ in range(16)]
+    cx = cy = 7.5
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - cx, y - cy
+            d = math.hypot(dx, dy)
+            if d > 7.3:
+                img[y][x] = (0, 0, 0, 0)
+                continue
+            if d > 6.3:
+                img[y][x] = mix(base, BLACK, 0.78)
+                continue
+            # light from the top-left
+            t = 0.5 + (-(dx + dy)) / 15.0
+            col = mix(base, hi, t * 0.85)
+            if ring is not None and 4.2 < d <= 5.1:
+                col = mix(col, ring, 0.85)
+            if d > 5.6:
+                col = mix(col, BLACK, 0.25)
+            diamond = abs(dx) + abs(dy)
+            if diamond <= 2.1:
+                col = gem
+            elif diamond <= 3.0:
+                col = mix(gem, col, 0.45)
+            img[y][x] = col
+    return b''.join(bytes(v) for row in img for v in row)
 
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(ITEM_DIR, exist_ok=True)
+
     for name, tier in TIERS.items():
         if 'digamma' in name:
-            # digamma icon: solid green disc with dark centre (different from rad trefoil)
             data = gen(name, tier, DIGAMMA_LIGHT, DIGAMMA_DARK)
-            # carve a dark "X" into the disc so the two module families are easy to tell apart
-            px = bytearray(data)
-            for i in range(4):
-                for (x, y) in ((5 + i, 5 + i), (10 - i, 5 + i), (5 + i, 10 - i), (10 - i, 10 - i)):
-                    if x == y or x + y == 15 or abs(x - 7.5) < 2 or abs(y - 7.5) < 2:
-                        pass
-            data = bytes(px)
         else:
             data = gen(name, tier, RAD_LIGHT, RAD_DARK)
         path = os.path.join(OUT_DIR, name + '.png')
+        write_png(path, 16, 16, data)
+        print('wrote', os.path.normpath(path))
+
+    for name, (base, hi, gem, ring) in CORES.items():
+        data = gen_orb(base, hi, gem, ring)
+        path = os.path.join(ITEM_DIR, name + '.png')
         write_png(path, 16, 16, data)
         print('wrote', os.path.normpath(path))
 

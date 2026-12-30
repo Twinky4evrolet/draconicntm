@@ -1,12 +1,20 @@
 {
   "itemGroup.draconicntm.modules": "Draconic NTM: Radiation & Digamma Modules",
 
-  "item.draconicntm.item_wyvern_rad_shield": "Wyvern Radiation Shield",
   "item.draconicntm.item_draconic_rad_shield": "Draconic Radiation Shield",
   "item.draconicntm.item_chaotic_rad_shield": "Chaotic Radiation Shield",
-  "item.draconicntm.item_wyvern_digamma_shield": "Wyvern Digamma Shield",
-  "item.draconicntm.item_draconic_digamma_shield": "Draconic Digamma Shield",
   "item.draconicntm.item_chaotic_digamma_shield": "Chaotic Digamma Shield",
+
+  "item.draconicntm.item_dragon_core": "Dragon Core",
+  "item.draconicntm.item_dense_dragon_core": "Dense Dragon Core",
+  "item.draconicntm.item_compressed_dragon_core": "Compressed Dragon Core",
+  "item.draconicntm.item_enriched_dragon_core": "Enriched Dragon Core",
+  "item.draconicntm.item_crystalline_dragon_core": "Crystalline Dragon Core",
+  "item.draconicntm.item_draconic_singularity": "Draconic Singularity",
+  "item.draconicntm.item_draconic_nexus": "Draconic Nexus",
+  "item.draconicntm.item_ascendant_dragon_core": "Ascendant Dragon Core",
+  "item.draconicntm.item_rad_core": "Radiation Core",
+  "item.draconicntm.item_digamma_core": "Digamma Core",
 
   "module_type.draconicntm.rad_protection.name": "Radiation Shielding",
   "module_type.draconicntm.digamma_protection.name": "Digamma Shielding",
@@ -14,17 +22,20 @@
   "module.draconicntm.rad_resistance": "NTM Radiation Blocked",
   "module.draconicntm.digamma_resistance": "NTM Digamma Blocked",
   "module.draconicntm.rad_drain": "Energy Drain",
+  "module.draconicntm.drain_always": "%s RF/t (always)",
   "module.draconicntm.rad_shield.desc": "Shields the wearer from HBM's Nuclear Tech radiation.",
   "module.draconicntm.rad_shield.install": "Install into a Draconic Evolution chestpiece.",
   "module.draconicntm.digamma_shield.desc": "Shields the wearer from HBM's Nuclear Tech digamma.",
   "module.draconicntm.digamma_shield.install": "Install into a Draconic Evolution chestpiece.",
 
-  "tooltip.draconicntm.rad_resistance": "☢ NTM Radiation Blocked: %s",
-  "tooltip.draconicntm.digamma_resistance": "☣ NTM Digamma Protection: %s",
+  "tooltip.draconicntm.rad_resistance": "NTM Radiation Blocked: %s",
+  "tooltip.draconicntm.digamma_resistance": "NTM Digamma Protection: %s",
   "tooltip.draconicntm.module_bonus": "  Rad shield modules: %s",
   "tooltip.draconicntm.digamma_module_bonus": "  Digamma shield modules: %s",
+  "tooltip.draconicntm.rad_module_drain": "  Radiation modules drain: %s RF/t (always)",
+  "tooltip.draconicntm.digamma_module_drain": "  Digamma modules drain: %s RF/t (always)",
   "tooltip.draconicntm.damage_rad": "  NTM radiation damage cut: -%s",
   "tooltip.draconicntm.damage_other": "  NTM damage cut: -%s",
-  "tooltip.draconicntm.status_active": "✔ Active (powered by chestpiece energy)",
-  "tooltip.draconicntm.status_no_energy": "✖ Offline: chestpiece is out of energy"
+  "tooltip.draconicntm.status_active": "Active (powered by chestpiece energy)",
+  "tooltip.draconicntm.status_no_energy": "Offline: chestpiece is out of energy"
 }

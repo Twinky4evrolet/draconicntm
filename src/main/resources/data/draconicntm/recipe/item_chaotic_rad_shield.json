@@ -2,27 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "minecraft:netherite_ingot"
-    },
-    "A": {
-      "item": "draconicntm:item_draconic_rad_shield"
-    },
-    "B": {
+    "C": {
       "item": "draconicevolution:chaotic_core"
     },
-    "I": {
+    "N": {
       "item": "minecraft:nether_star"
+    },
+    "R": {
+      "item": "draconicntm:item_rad_core"
     }
   },
   "pattern": [
-    "#I#",
-    "ABA",
-    "#I#"
+    "CNC",
+    "NRN",
+    "CNC"
   ],
   "result": {
     "count": 1,
     "id": "draconicntm:item_chaotic_rad_shield"
   }
 }
-

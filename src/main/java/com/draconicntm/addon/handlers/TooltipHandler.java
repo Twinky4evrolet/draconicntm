@@ -38,7 +38,8 @@ public final class TooltipHandler {
             rawDigamma = RadCompat.rawDigammaResistance(stack);
         } catch (Throwable ignored) {
         }
-        if (total[0] <= 0.0D && rawDigamma <= 0.0D && (data == null || data.energyPerSecond() <= 0L)) {
+        if (total[0] <= 0.0D && rawDigamma <= 0.0D
+                && (data == null || (data.radEnergyPerTick() <= 0L && data.digammaEnergyPerTick() <= 0L))) {
             return; // nothing to show for this chestpiece
         }
 
@@ -66,7 +67,12 @@ public final class TooltipHandler {
             tooltip.add(Component.translatable("tooltip.draconicntm.status_no_energy").withStyle(ChatFormatting.RED));
         }
 
-        if (data != null && data.resistance() > 0.0D) {
+        if (data != null && data.chaoticRadModules() > 0
+                && AddonConfig.get(AddonConfig.CHAOTIC_FULL_RAD_IMMUNITY, true)) {
+            tooltip.add(Component.translatable("tooltip.draconicntm.module_bonus",
+                    Component.literal("100%").withStyle(ChatFormatting.DARK_GREEN))
+                    .withStyle(ChatFormatting.DARK_GRAY));
+        } else if (data != null && data.resistance() > 0.0D) {
             double modulePercent = (1.0D - Math.pow(10.0D, -data.resistance())) * 100.0D;
             tooltip.add(Component.translatable("tooltip.draconicntm.module_bonus",
                     Component.literal(formatPercent(modulePercent)).withStyle(ChatFormatting.DARK_GREEN))
@@ -76,6 +82,16 @@ public final class TooltipHandler {
             tooltip.add(Component.translatable("tooltip.draconicntm.digamma_module_bonus",
                     Component.literal(formatPercent(data.digammaResistance() * 100.0D)).withStyle(ChatFormatting.DARK_GREEN))
                     .withStyle(ChatFormatting.DARK_GRAY));
+        }
+        if (data != null && data.radEnergyPerTick() > 0L) {
+            tooltip.add(Component.translatable("tooltip.draconicntm.rad_module_drain",
+                    Component.literal(RadData.formatRate(data.radEnergyPerTick())).withStyle(powered ? ChatFormatting.DARK_GREEN : ChatFormatting.RED))
+                    .withStyle(ChatFormatting.GRAY));
+        }
+        if (data != null && data.digammaEnergyPerTick() > 0L) {
+            tooltip.add(Component.translatable("tooltip.draconicntm.digamma_module_drain",
+                    Component.literal(RadData.formatRate(data.digammaEnergyPerTick())).withStyle(powered ? ChatFormatting.DARK_GREEN : ChatFormatting.RED))
+                    .withStyle(ChatFormatting.GRAY));
         }
 
         // NTM damage cuts actually applied by the damage handler right now.

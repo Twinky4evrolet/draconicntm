@@ -2,23 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:ingots/draconium_awakened"
+    "G": {
+      "item": "minecraft:gold_ingot"
     },
     "A": {
-      "item": "draconicntm:item_wyvern_rad_shield"
+      "tag": "c:ingots/draconium_awakened"
     },
-    "B": {
+    "E": {
       "item": "draconicevolution:awakened_core"
-    },
-    "I": {
-      "item": "minecraft:diamond_block"
     }
   },
   "pattern": [
-    "#I#",
-    "ABA",
-    "#I#"
+    "GAG",
+    "AEA",
+    "GAG"
   ],
   "result": {
     "count": 1,

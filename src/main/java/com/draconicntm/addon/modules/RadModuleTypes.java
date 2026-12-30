@@ -15,7 +15,7 @@ public final class RadModuleTypes {
     public static final ModuleType<RadData> RAD_PROTECTION =
             new ModuleTypeImpl<>("rad_protection", 1, 1, ModuleCategory.CHESTPIECE);
 
-    /** Digamma shielding for DE modular chestpieces. */
+    /** Digamma shielding for DE modular chestpieces (Chaotic Digamma Shield only). */
     public static final ModuleType<RadData> DIGAMMA_PROTECTION =
             new ModuleTypeImpl<>("digamma_protection", 1, 1, ModuleCategory.CHESTPIECE);
 }
