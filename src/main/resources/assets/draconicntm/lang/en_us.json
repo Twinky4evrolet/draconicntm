@@ -1,0 +1,19 @@
+{
+  "itemGroup.draconicntm.modules": "Draconic NTM: Radiation Modules",
+
+  "item.draconicntm.item_wyvern_rad_shield": "Wyvern Radiation Shield",
+  "item.draconicntm.item_draconic_rad_shield": "Draconic Radiation Shield",
+  "item.draconicntm.item_chaotic_rad_shield": "Chaotic Radiation Shield",
+
+  "module_type.draconicntm.rad_protection.name": "Radiation Shielding",
+
+  "module.draconicntm.rad_resistance": "NTM Radiation Blocked",
+  "module.draconicntm.rad_drain": "Energy Drain",
+  "module.draconicntm.rad_shield.desc": "Shields the wearer from HBM's Nuclear Tech radiation.",
+  "module.draconicntm.rad_shield.install": "Install into a Draconic Evolution chestpiece.",
+
+  "tooltip.draconicntm.rad_resistance": "☢ NTM Radiation Blocked: %s",
+  "tooltip.draconicntm.module_bonus": "  Rad shield modules: %s",
+  "tooltip.draconicntm.status_active": "✔ Active (powered by chestpiece energy)",
+  "tooltip.draconicntm.status_no_energy": "✖ Offline: chestpiece is out of energy"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:ingots/draconium_awakened"
+    },
+    "A": {
+      "item": "draconicntm:item_wyvern_rad_shield"
+    },
+    "B": {
+      "item": "draconicevolution:awakened_core"
+    },
+    "I": {
+      "item": "hbm:ingot_schrabidium"
+    }
+  },
+  "pattern": [
+    "#I#",
+    "ABA",
+    "#I#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicntm:item_draconic_rad_shield"
+  }
+}

@@ -1,0 +1,45 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="draconicntm"
+version="1.0.0"
+displayName="Draconic NTM: Rad Shielding"
+authors="draconicntm addon team"
+description='''Compatibility addon between Draconic Evolution and NTM: Decentralized Edition (hbm).
+
+- DE chestpieces gain NTM radiation resistance (energy aware, configurable).
+- Adds Wyvern / Draconic / Chaotic Radiation Shield modules for the DE module grid.
+- NTM damage sources are reduced while the chestpiece has energy, draining OP per point absorbed.'''
+
+[[mixins]]
+config="draconicntm.mixins.json"
+
+[[dependencies.draconicntm]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.draconicntm]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21,1.22)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.draconicntm]]
+    modId="draconicevolution"
+    type="required"
+    versionRange="[3.1.4,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.draconicntm]]
+    modId="hbm"
+    type="required"
+    versionRange="[1.0.0-beta.16,)"
+    ordering="AFTER"
+    side="BOTH"

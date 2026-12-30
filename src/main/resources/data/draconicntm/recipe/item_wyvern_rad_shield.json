@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:ingots/draconium"
+    },
+    "A": {
+      "item": "hbm:gas_mask_filter"
+    },
+    "B": {
+      "item": "draconicevolution:module_core"
+    },
+    "I": {
+      "item": "hbm:plate_lead"
+    }
+  },
+  "pattern": [
+    "#I#",
+    "ABA",
+    "#I#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicntm:item_wyvern_rad_shield"
+  }
+}

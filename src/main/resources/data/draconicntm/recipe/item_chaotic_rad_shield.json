@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:ingots/netherite"
+    },
+    "A": {
+      "item": "draconicntm:item_draconic_rad_shield"
+    },
+    "B": {
+      "item": "draconicevolution:chaotic_core"
+    },
+    "I": {
+      "item": "hbm:plate_euphemium"
+    }
+  },
+  "pattern": [
+    "#I#",
+    "ABA",
+    "#I#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicntm:item_chaotic_rad_shield"
+  }
+}

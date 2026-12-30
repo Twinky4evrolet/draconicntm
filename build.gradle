@@ -1,0 +1,63 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.152'
+}
+
+version = '1.0.0'
+group = 'com.draconicntm'
+
+base {
+    archivesName = 'draconicntm'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+neoForge {
+    // Loader version used by the target modpack (mmc-pack.json / instance.cfg).
+    version = '21.1.266'
+
+    mods {
+        draconicntm {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Compile against the exact jars shipped in the modpack. They are NOT bundled:
+    // at runtime the pack itself provides draconicevolution / brandonscore / hbm.
+    def modpackMods = '/work/modpack/mods'
+    compileOnly(files(
+            "${modpackMods}/Draconic-Evolution-1.21.1-3.1.4.633.jar",
+            "${modpackMods}/BrandonsCore-1.21.1-3.2.1.309.jar",
+            "${modpackMods}/ntm-decentralized-neoforge-1.21.1-1.0.0-beta.16.jar",
+            "${modpackMods}/CodeChickenLib-1.21.1-4.6.1.529.jar"
+    ))
+    // Mixin annotations (provided at runtime by NeoForge).
+    compileOnly('org.spongepowered:mixin:0.8.5')
+}
+
+tasks.jar {
+    manifest {
+        attributes([
+                'MixinConfigs'          : 'draconicntm.mixins.json',
+                'Specification-Title'   : 'draconicntm',
+                'Specification-Version' : '1',
+                'Implementation-Title'  : 'Draconic NTM: Rad Shielding',
+                'Implementation-Version': project.version
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:deprecation'
+}

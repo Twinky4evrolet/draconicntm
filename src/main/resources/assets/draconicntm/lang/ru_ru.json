@@ -1,0 +1,19 @@
+{
+  "itemGroup.draconicntm.modules": "Draconic NTM: радиационные модули",
+
+  "item.draconicntm.item_wyvern_rad_shield": "Виверновский радиационный щит",
+  "item.draconicntm.item_draconic_rad_shield": "Драконий радиационный щит",
+  "item.draconicntm.item_chaotic_rad_shield": "Хаотический радиационный щит",
+
+  "module_type.draconicntm.rad_protection.name": "Радиационная защита",
+
+  "module.draconicntm.rad_resistance": "Блокировка радиации NTM",
+  "module.draconicntm.rad_drain": "Расход энергии",
+  "module.draconicntm.rad_shield.desc": "Защищает владельца от радиации HBM's Nuclear Tech.",
+  "module.draconicntm.rad_shield.install": "Устанавливается в нагрудник Draconic Evolution.",
+
+  "tooltip.draconicntm.rad_resistance": "☢ Блокировка радиации NTM: %s",
+  "tooltip.draconicntm.module_bonus": "  Радиационные модули: %s",
+  "tooltip.draconicntm.status_active": "✔ Активна (питается от энергии нагрудника)",
+  "tooltip.draconicntm.status_no_energy": "✖ Отключена: нет энергии в нагруднике"
+}

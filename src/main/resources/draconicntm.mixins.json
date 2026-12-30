@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.draconicntm.addon.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "HazmatRegistryMixin"
+  ],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
