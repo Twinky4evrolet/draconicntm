@@ -1,0 +1,196 @@
+<h1>Draconic NTM: Rad Shielding</h1>
+<p>A lightweight compatibility addon between <strong><a href="https://modrinth.com/mod/draconic-evolution">Draconic Evolution</a></strong> and <strong>NTM: Decentralized Edition</strong> (HBM's Nuclear Tech Mod for Minecraft 1.21.1).</p>
+<p>Draconic Evolution armour is powerful — but it does nothing against NTM radiation or digamma. This addon connects the two mods: your DE chestpiece (including one worn in a <strong>Curios</strong> slot) now protects you from NTM radiation and digamma, and you can install new <strong>Radiation Shield</strong> and <strong>Digamma Shield</strong> modules into its module grid.</p>
+<blockquote><p><strong>Minecraft 1.21.1 · NeoForge 21.1.x · Java 21</strong></p></blockquote>
+<hr>
+<h2>Features</h2>
+<h3>☢ NTM radiation protection</h3>
+<p>A worn Draconic Evolution modular chestpiece grants NTM radiation resistance. NTM multiplies incoming radiation doses by <code>10^-resistance</code>, so higher resistance means exponentially less radiation:</p>
+<table>
+<thead><tr><th>Chestpiece</th><th>Base protection</th><th>Equivalent resistance</th></tr></thead>
+<tbody>
+<tr><td>Wyvern</td><td>~60%</td><td>0.4</td></tr>
+<tr><td>Draconic</td><td>~80%</td><td>0.7</td></tr>
+<tr><td>Chaotic</td><td>~92%</td><td>1.1</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Draconic Radiation Shield</strong> (1×1, Draconic): raises radiation protection to <strong>95%</strong> on any chestpiece tier. Upkeep <strong>40,000 RF/t</strong>.</li>
+<li><strong>Chaotic Radiation Shield</strong> (1×1, Chaotic): <strong>100% radiation immunity</strong> on any chestpiece tier. Upkeep <strong>50,000,000 RF/t</strong>.</li>
+<li>Works when the chestpiece is worn in the vanilla chest slot <strong>or in any active Curios slot</strong>.</li>
+<li>Protection is <strong>energy-aware</strong>: the chestpiece needs at least 200 OP stored. Without energy protection switches off (configurable).</li>
+</ul>
+<h3>☣ NTM digamma protection</h3>
+<p>NTM's digamma permanently shrinks your maximum health. Chestpieces have <strong>no innate digamma resistance</strong>; protection comes only from the <strong>Chaotic Digamma Shield</strong>:</p>
+<ul>
+<li><strong>Chaotic Digamma Shield</strong> (1×1, Chaotic): <strong>100% digamma immunity</strong>, reduces every digamma gain from NTM sources to zero. Upkeep <strong>100,000,000 RF/t</strong>.</li>
+<li>Direct <code>hbm:digamma</code> damage is also reduced by the damage handler below.</li>
+</ul>
+<h3>🧩 Three new Draconic Evolution modules</h3>
+<p>All modules are real DE modules: registered in DE's module registry, installable in the module grid of a modular chestpiece (CHESTPIECE category), synced to clients, and shown in Draconic Evolution's <strong>Modules</strong> creative tab as well as in the addon's own creative tab.</p>
+<ul>
+<li><strong>Draconic Radiation Shield</strong> — 95% radiation protection, cheap craft, 40,000 RF/t.</li>
+<li><strong>Chaotic Radiation Shield</strong> — 100% radiation immunity, 50,000,000 RF/t.</li>
+<li><strong>Chaotic Digamma Shield</strong> — 100% digamma immunity, 100,000,000 RF/t.</li>
+</ul>
+<p>Module upkeep is charged <strong>every tick while the chestpiece is worn</strong>, not only in irradiated areas.</p>
+<h3>🛡 NTM damage reduction</h3>
+<p>While the chestpiece has enough energy, direct damage from NTM (<code>hbm:</code> damage sources) is reduced:</p>
+<ul>
+<li>Radiation-type damage (<code>hbm:radiation</code>, <code>hbm:nuclear_blast</code>, <code>hbm:tau_blast</code>, <code>hbm:pink_cloud</code>, <code>hbm:cloud</code>, <code>hbm:taint</code>, <code>hbm:digamma</code>) — <strong>×0.1 (-90%)</strong></li>
+<li>All other NTM damage — <strong>×0.5 (-50%)</strong></li>
+</ul>
+<p>Each point of absorbed damage drains <strong>25 OP</strong> from the chestpiece. Standing in an irradiated area (or carrying rads) drains <strong>40 OP/s</strong>. Both multipliers are configurable.</p>
+<h3>📋 Informative tooltips</h3>
+<p>The chestpiece tooltip shows everything relevant at a glance, both in your inventory and when held:</p>
+<ul>
+<li><code>NTM Radiation Blocked: 100%</code></li>
+<li><code>NTM Digamma Protection: 100%</code></li>
+<li><code>Active (powered by chestpiece energy)</code> / <code>Offline: chestpiece is out of energy</code></li>
+<li>Rad shield module contribution and digamma module contribution</li>
+<li>Module energy drain in RF/t</li>
+<li><code>NTM radiation damage cut: -90%</code> and <code>NTM damage cut: -50%</code></li>
+</ul>
+<hr>
+<h2>Modules &amp; recipes</h2>
+<p>All recipes are shaped <code>3×3</code> and use <strong>only Draconic Evolution, vanilla Minecraft and the addon's own items</strong> — no NTM items are required.</p>
+<h3>Core chain</h3>
+<p><strong>Dragon Core</strong> — gold ingots in the corners, unawakened draconium ingots (<code>c:ingots/draconium</code>) on the edges, diamond in the center:</p>
+<pre><code>G D G
+D X D
+G D G</code></pre>
+<p>Then compress <strong>5 → 1</strong> in a plus shape (<code> C / CCC / C </code>) through seven tiers:</p>
+<table>
+<thead><tr><th>Tier</th><th>Item</th><th>Base cores</th><th>Draconium ingots</th><th>Gold ingots</th><th>Diamonds</th></tr></thead>
+<tbody>
+<tr><td>T0</td><td>Dragon Core</td><td>1</td><td>4</td><td>4</td><td>1</td></tr>
+<tr><td>T1</td><td>Dense Dragon Core</td><td>5</td><td>20</td><td>20</td><td>5</td></tr>
+<tr><td>T2</td><td>Compressed Dragon Core</td><td>25</td><td>100</td><td>100</td><td>25</td></tr>
+<tr><td>T3</td><td>Enriched Dragon Core</td><td>125</td><td>500</td><td>500</td><td>125</td></tr>
+<tr><td>T4</td><td>Crystalline Dragon Core</td><td>625</td><td>2,500</td><td>2,500</td><td>625</td></tr>
+<tr><td>T5</td><td>Draconic Singularity</td><td>3,125</td><td>12,500</td><td>12,500</td><td>3,125</td></tr>
+<tr><td>T6</td><td>Draconic Nexus</td><td>15,625</td><td>62,500</td><td>62,500</td><td>15,625</td></tr>
+<tr><td>T7</td><td>Ascendant Dragon Core</td><td>78,125</td><td>312,500</td><td>312,500</td><td>78,125</td></tr>
+</tbody></table>
+<p>Final cores:</p>
+<table>
+<thead><tr><th>Item</th><th>Recipe</th><th>Base cores</th><th>Draconium ingots</th><th>Gold ingots</th><th>Diamonds</th></tr></thead>
+<tbody>
+<tr><td><strong>Radiation Core</strong></td><td>4× Draconic Nexus + 4× Draconic Singularity</td><td>75,000</td><td><strong>300,000</strong></td><td>300,000</td><td>75,000</td></tr>
+<tr><td><strong>Digamma Core</strong></td><td>3× Ascendant Dragon Core + 1× Draconic Nexus</td><td>250,000</td><td><strong>1,000,000</strong></td><td>1,000,000</td><td>250,000</td></tr>
+</tbody></table>
+<h3>Modules</h3>
+<table>
+<thead><tr><th>Module</th><th>Recipe</th></tr></thead>
+<tbody>
+<tr><td><strong>Draconic Radiation Shield</strong></td><td><code>G A G / A E A / G A G</code>: <code>G</code> = <code>minecraft:gold_ingot</code>, <code>A</code> = <code>c:ingots/draconium_awakened</code>, <code>E</code> = <code>draconicevolution:awakened_core</code></td></tr>
+<tr><td><strong>Chaotic Radiation Shield</strong></td><td><code>C N C / N R N / C N C</code>: <code>C</code> = <code>draconicevolution:chaotic_core</code>, <code>N</code> = <code>minecraft:nether_star</code>, <code>R</code> = Radiation Core</td></tr>
+<tr><td><strong>Chaotic Digamma Shield</strong></td><td><code>C N C / N D N / C N C</code>: <code>C</code> = <code>draconicevolution:chaotic_core</code>, <code>N</code> = <code>minecraft:nether_star</code>, <code>D</code> = Digamma Core</td></tr>
+</tbody></table>
+<hr>
+<h2>⚠ Required Draconic Evolution config for Chaotic modules</h2>
+<p>Chaotic modules cost 50M / 100M RF per tick, which is far above DE's default limits (64M capacity per Chaotic Energy Module, 1,024,000 transfer, 128,000 OP/t Energy Link, plus a 64M activation cost that is paid from the chestpiece itself). Edit <code>config/brandon3055/ModuleStats.cfg</code> on the host/server (and ideally on clients too) and enable the overrides:</p>
+<pre><code>"draconicevolution:chaotic_energy" {
+    B:"override"=true
+    L:"capacity"=64000000000
+    L:"transfer"=1024000000
+}
+
+"draconicevolution:chaotic_energy_link" {
+    B:"override"=true
+    L:"activation"=0
+    L:"operation"=8192
+    L:"transfer"=500000000
+    B:"dimensional"=true
+}</code></pre>
+<p>This gives one Chaotic Energy Module 64B OP capacity and 1.024B OP/t input, and lets one Chaotic Energy Link pull up to 500M OP/t from an Energy Core with instant activation. Restart the game after editing. The Draconic Radiation Shield (40,000 RF/t) works with default DE settings. If you do not want to edit DE, lower <code>chaoticRadModuleEnergyPerTick</code> / <code>chaoticDigammaModuleEnergyPerTick</code> in <code>config/draconicntm-common.toml</code>.</p>
+<hr>
+<h2>Requirements</h2>
+<table>
+<thead><tr><th>Dependency</th><th>Required?</th><th>Version</th></tr></thead>
+<tbody>
+<tr><td>Minecraft</td><td>yes</td><td><strong>1.21.1</strong></td></tr>
+<tr><td>NeoForge</td><td>yes</td><td><strong>21.1.x</strong> (built against 21.1.266)</td></tr>
+<tr><td><a href="https://modrinth.com/mod/draconic-evolution">Draconic Evolution</a></td><td>yes</td><td><strong>3.1.4+</strong> (tested with 3.1.4.633)</td></tr>
+<tr><td><a href="https://www.curseforge.com/minecraft/mc-mods/ntm-decentralized-edition">NTM: Decentralized Edition</a></td><td>yes</td><td><strong>1.0.0-beta.16+</strong> (tested with beta.16)</td></tr>
+<tr><td><a href="https://modrinth.com/mod/curios">Curios API</a></td><td>optional</td><td>9.x (only needed to wear the chestpiece in a Curios slot)</td></tr>
+</tbody></table>
+<blockquote><p><strong>Note:</strong> NTM: Decentralized Edition is hosted on CurseForge, not on Modrinth. Install it from CurseForge together with this addon. The addon itself does not bundle any code or assets from Draconic Evolution or NTM.</p></blockquote>
+<hr>
+<h2>Installation</h2>
+<ol>
+<li>Install NeoForge 21.1.x for Minecraft 1.21.1.</li>
+<li>Put <strong>Draconic Evolution</strong>, <strong>NTM: Decentralized Edition</strong> and this mod (<code>draconicntm-1.2.0.jar</code>) into your <code>mods/</code> folder.</li>
+<li>Optionally add <strong>Curios API</strong> if you want to wear the chestpiece in a Curios slot.</li>
+<li>For Chaotic modules apply the <code>ModuleStats.cfg</code> overrides above.</li>
+<li>Launch the game. The mod works on both client and server; on a dedicated server it must be installed on both sides.</li>
+</ol>
+<hr>
+<h2>Configuration</h2>
+<p>The common config is generated at <code>config/draconicntm-common.toml</code>:</p>
+<pre><code>[resistance]
+    baseWyvern = 0.4
+    baseDraconic = 0.7
+    baseChaotic = 1.1
+    draconicModuleBonus = 1.30103   # Draconic Radiation Shield -&gt; 95%
+    maxModuleBonus = 1.5
+    maxTotalResistance = 3.0
+    chaoticFullRadImmunity = true   # Chaotic Radiation Shield -&gt; 100%
+    noEnergyResistanceScale = 0.0
+
+[digamma]
+    chaoticDigammaBonus = 1.0       # Chaotic Digamma Shield -&gt; 100%
+    maxDigammaResistance = 1.0
+
+[energy]
+    minEnergyForProtection = 200
+    radModuleEnergyPerTick = 40000             # Draconic Radiation Shield (always)
+    chaoticRadModuleEnergyPerTick = 50000000   # Chaotic Radiation Shield (always)
+    chaoticDigammaModuleEnergyPerTick = 100000000  # Chaotic Digamma Shield (always)
+    energyPerSecondWhileIrradiated = 40
+    energyPerDamagePointAbsorbed = 25
+
+[damage]
+    radiationDamageMultiplier = 0.1
+    ntmDamageMultiplier = 0.5
+    radiationDamageTypes = ["hbm:radiation", "hbm:nuclear_blast", "hbm:tau_blast", "hbm:pink_cloud", "hbm:cloud", "hbm:taint", "hbm:digamma"]</code></pre>
+<hr>
+<h2>How it works</h2>
+<ul>
+<li><strong>Radiation:</strong> a Mixin injects into <code>com.hbm.handler.HazmatRegistry#getResistance(LivingEntity)</code> and adds the DE chestpiece resistance, so every NTM system that scales doses by armour resistance uses it automatically.</li>
+<li><strong>Digamma:</strong> a Mixin into <code>com.hbm.extprop.HbmLivingProps#incrementDigamma(LivingEntity, double)</code> scales every digamma gain by <code>1 - resistance</code>.</li>
+<li><strong>Chestpiece lookup:</strong> the chestpiece is searched in the vanilla chest slot first, then in Curios slots via the Curios API. Curios is an optional dependency, loaded only if present.</li>
+<li><strong>Damage:</strong> <code>LivingDamageEvent.Pre</code> scales <code>hbm:</code> damage sources and drains OP.</li>
+<li><strong>Energy drain:</strong> <code>EntityTickEvent.Post</code> drains the module upkeep every tick while the chestpiece is worn, plus the legacy irradiated-area upkeep every second.</li>
+</ul>
+<p>This addon does <strong>not</strong> modify Draconic Evolution or NTM jars — it is a separate mod that hooks into their public APIs and a few stable NTM methods.</p>
+<hr>
+<h2>Limitations</h2>
+<ul>
+<li>This addon does <strong>not</strong> grant NTM's full HAZMAT / SEALED suit immunity (<code>hbm:suit_protection</code>). It is a percentage-based resistance layered on top of NTM radiation handling. NTM's <code>ContaminationType.RAD_BYPASS</code> still ignores resistance.</li>
+<li>Mixins use <code>require = 0</code>: if a future NTM update renames the target methods, the addon will load without crashing but the affected protection will silently stop working.</li>
+<li>Protection is disabled when the chestpiece drops below 200 OP. Chaotic modules need the DE <code>ModuleStats.cfg</code> overrides above to be sustainable.</li>
+</ul>
+<hr>
+<h2>Links &amp; license</h2>
+<ul>
+<li><strong>Source code (GitHub):</strong> https://github.com/Twinky4evrolet/draconicntm</li>
+<li><strong>Issues / bug reports:</strong> https://github.com/Twinky4evrolet/draconicntm/issues</li>
+<li><strong>License:</strong> MIT (addon code only). Draconic Evolution and NTM: Decentralized Edition are separate projects by their respective authors; this addon is not affiliated with or endorsed by them.</li>
+</ul>
+<hr>
+<details>
+<summary><b>Русское описание (кратко)</b></summary>
+<p><strong>Draconic NTM: Rad Shielding</strong> — аддон-совместимость Draconic Evolution и NTM: Decentralized Edition для Minecraft 1.21.1 (NeoForge).</p>
+<ul>
+<li>Надетый нагрудник DE (Wyvern / Draconic / Chaotic) защищает от радиации NTM: база ~60% / ~80% / ~92%, работает в слоте брони и в слотах Curios.</li>
+<li><strong>Драконий радиационный щит</strong> (1×1): защита от радиации 95% на любом нагруднике, расход 40 000 RF/тик, простой крафт.</li>
+<li><strong>Хаотический радиационный щит</strong> (1×1): 100% защита от радиации, расход 50 000 000 RF/тик.</li>
+<li><strong>Хаотический дигамма-щит</strong> (1×1): 100% защита от дигаммы (у нагрудников врождённой защиты от дигаммы нет), расход 100 000 000 RF/тик.</li>
+<li>Расход модулей списывается каждый тик, пока нагрудник надет. Без энергии (&lt; 200 OP) защита отключается.</li>
+<li>Крафт через ядра: базовое Драконье ядро (4 золота + 4 не пробуждённых слитка дракония + алмаз), 7 ступеней сжатия 5→1 (до Высшего драконьего ядра). Ядро радиационной защиты = 300 000 слитков дракония + 300 000 золота + 75 000 алмазов; Ядро дигамма-защиты = 1 000 000 слитков дракония + 1 000 000 золота + 250 000 алмазов.</li>
+<li>Пока нагрудник запитан: урон NTM режется (радиационный на 90%, прочий на 50%), расход 40 OP/с в заражённой зоне и 25 OP за единицу поглощённого урона.</li>
+<li>Для Chaotic-модулей нужно поднять лимиты в <code>config/brandon3055/ModuleStats.cfg</code> (см. раздел выше): <code>chaotic_energy</code> capacity 64 млрд / transfer 1,024 млрд, <code>chaotic_energy_link</code> transfer 500 млн/тик, activation 0. Драконьему щиту (40k RF/тик) это не нужно.</li>
+<li>Требования: Minecraft 1.21.1, NeoForge 21.1.x, Draconic Evolution 3.1.4+, NTM: Decentralized Edition 1.0.0-beta.16+ (с CurseForge), Curios — опционально.</li>
+<li>Не выдаёт полный HAZMAT/SEALED-иммунитет NTM; <code>ContaminationType.RAD_BYPASS</code> игнорирует сопротивление.</li>
+</ul>
+</details>

@@ -1,0 +1,21 @@
+{
+  "_comment": "Modrinth project metadata (POST https://api.modrinth.com/v2/project). Icon is uploaded separately via PATCH /project/{id}/icon (file: publishing/icon.png).",
+  "slug": "draconicntm",
+  "title": "Draconic NTM: Rad Shielding",
+  "description": "Draconic Evolution × NTM: Decentralized Edition compatibility: 95%/100% NTM radiation and 100% digamma protection on DE chestpieces, Curios support, Draconic/Chaotic shield modules, a 5x core crafting chain, and NTM damage reduction.",
+  "project_type": "mod",
+  "license_id": "MIT",
+  "license_url": "https://github.com/Twinky4evrolet/draconicntm/blob/main/LICENSE",
+  "client_side": "required",
+  "server_side": "required",
+  "categories": ["equipment", "utility", "technology"],
+  "additional_categories": ["game-mechanics"],
+  "loaders": ["neoforge"],
+  "game_versions": ["1.21.1"],
+  "issues_url": "https://github.com/Twinky4evrolet/draconicntm/issues",
+  "source_url": "https://github.com/Twinky4evrolet/draconicntm",
+  "wiki_url": "",
+  "discord_url": "",
+  "donation_urls": [],
+  "body_file": "description.md"
+}

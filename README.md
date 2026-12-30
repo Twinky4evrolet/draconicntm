@@ -140,6 +140,18 @@ Chaotic-модули жрут 50M / 100M RF/тик, а стоковые лими
 Draconic Radiation Shield (40k RF/тик) работает и на стоковых настройках DE. Если не хочется править DE,
 уменьшите `chaoticRadModuleEnergyPerTick` / `chaoticDigammaModuleEnergyPerTick` в `draconicntm-common.toml`.
 
+## Что лежит в репозитории
+
+- `src/`, `build.gradle`, `gradle*` — исходники аддона и сборка (`./gradlew build` → `build/libs/draconicntm-<версия>.jar`).
+- `tools/gen_textures.py`, `tools/gen_v12_data.py` — генераторы текстур и ресурсов v1.2.0.
+- `extras/ModuleStats.cfg` — готовый `config/brandon3055/ModuleStats.cfg` для Draconic Evolution с увеличенными
+  `chaotic_energy` и `chaotic_energy_link` (см. раздел выше). Его можно просто положить в `config/brandon3055/` вместо дефолтного.
+- `storefront/publishing/` — материалы витрин: `CHANGELOG.md`, иконка, описания для Modrinth и CurseForge, метаданные версии.
+- `storefront/tools/` — скрипты публикации (`publish_modrinth.py`, `publish_curseforge.py`, `publish_github_release.py`,
+  `update_cf_description.py`, `md_to_html.py`, `html_to_md.py`). Токены в репозиторий не входят: они передаются через переменные
+  окружения `MODRINTH_TOKEN`, `CURSEFORGE_TOKEN` (+ `CURSEFORGE_PROJECT_ID=1918951`), `GH_TOKEN`.
+  Jar для публикации берётся из `build/libs/` (или из `../dist/`, если он там есть).
+
 ## Сборка
 
 ```bash

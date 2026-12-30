@@ -1,0 +1,24 @@
+{
+  "_comment": "Modrinth version metadata (POST https://api.modrinth.com/v2/version, multipart: data=<this JSON without _comment and file fields> + file=@draconicntm-1.2.0.jar). NTM: Decentralized Edition is not on Modrinth, so it is documented in the description instead of a dependency entry.",
+  "project_id": "<FILL_AFTER_PROJECT_CREATE>",
+  "name": "Draconic NTM: Rad Shielding 1.2.0",
+  "version_number": "1.2.0",
+  "version_type": "release",
+  "loaders": ["neoforge"],
+  "game_versions": ["1.21.1"],
+  "featured": false,
+  "environment": "client_and_server",
+  "file_parts": ["file"],
+  "primary_file": "file",
+  "dependencies": [
+    {
+      "project_id": "nBqivi8H",
+      "dependency_type": "required"
+    },
+    {
+      "project_id": "vvuO3ImH",
+      "dependency_type": "optional"
+    }
+  ],
+  "changelog_file": "../CHANGELOG.md"
+}
