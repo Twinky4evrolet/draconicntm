@@ -6,13 +6,13 @@
       "tag": "c:ingots/draconium"
     },
     "A": {
-      "item": "hbm:gas_mask_filter"
+      "item": "minecraft:iron_block"
     },
     "B": {
       "item": "draconicevolution:module_core"
     },
     "I": {
-      "item": "hbm:plate_lead"
+      "item": "minecraft:ghast_tear"
     }
   },
   "pattern": [

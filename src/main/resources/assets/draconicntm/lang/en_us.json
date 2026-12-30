@@ -1,19 +1,30 @@
 {
-  "itemGroup.draconicntm.modules": "Draconic NTM: Radiation Modules",
+  "itemGroup.draconicntm.modules": "Draconic NTM: Radiation & Digamma Modules",
 
   "item.draconicntm.item_wyvern_rad_shield": "Wyvern Radiation Shield",
   "item.draconicntm.item_draconic_rad_shield": "Draconic Radiation Shield",
   "item.draconicntm.item_chaotic_rad_shield": "Chaotic Radiation Shield",
+  "item.draconicntm.item_wyvern_digamma_shield": "Wyvern Digamma Shield",
+  "item.draconicntm.item_draconic_digamma_shield": "Draconic Digamma Shield",
+  "item.draconicntm.item_chaotic_digamma_shield": "Chaotic Digamma Shield",
 
   "module_type.draconicntm.rad_protection.name": "Radiation Shielding",
+  "module_type.draconicntm.digamma_protection.name": "Digamma Shielding",
 
   "module.draconicntm.rad_resistance": "NTM Radiation Blocked",
+  "module.draconicntm.digamma_resistance": "NTM Digamma Blocked",
   "module.draconicntm.rad_drain": "Energy Drain",
   "module.draconicntm.rad_shield.desc": "Shields the wearer from HBM's Nuclear Tech radiation.",
   "module.draconicntm.rad_shield.install": "Install into a Draconic Evolution chestpiece.",
+  "module.draconicntm.digamma_shield.desc": "Shields the wearer from HBM's Nuclear Tech digamma.",
+  "module.draconicntm.digamma_shield.install": "Install into a Draconic Evolution chestpiece.",
 
   "tooltip.draconicntm.rad_resistance": "☢ NTM Radiation Blocked: %s",
+  "tooltip.draconicntm.digamma_resistance": "☣ NTM Digamma Protection: %s",
   "tooltip.draconicntm.module_bonus": "  Rad shield modules: %s",
+  "tooltip.draconicntm.digamma_module_bonus": "  Digamma shield modules: %s",
+  "tooltip.draconicntm.damage_rad": "  NTM radiation damage cut: -%s",
+  "tooltip.draconicntm.damage_other": "  NTM damage cut: -%s",
   "tooltip.draconicntm.status_active": "✔ Active (powered by chestpiece energy)",
   "tooltip.draconicntm.status_no_energy": "✖ Offline: chestpiece is out of energy"
 }

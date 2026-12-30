@@ -24,7 +24,17 @@ public final class AddonConfig {
     public static final ModConfigSpec.DoubleValue MODULE_BONUS_CHAOTIC;
     public static final ModConfigSpec.DoubleValue MAX_MODULE_BONUS;
     public static final ModConfigSpec.DoubleValue MAX_TOTAL_RESISTANCE;
+    public static final ModConfigSpec.BooleanValue CHAOTIC_FULL_RAD_IMMUNITY;
     public static final ModConfigSpec.DoubleValue NO_ENERGY_RESISTANCE_SCALE;
+
+    // --- digamma ----------------------------------------------------------
+    public static final ModConfigSpec.DoubleValue BASE_DIGAMMA_WYVERN;
+    public static final ModConfigSpec.DoubleValue BASE_DIGAMMA_DRACONIC;
+    public static final ModConfigSpec.DoubleValue BASE_DIGAMMA_CHAOTIC;
+    public static final ModConfigSpec.DoubleValue MODULE_DIGAMMA_BONUS_WYVERN;
+    public static final ModConfigSpec.DoubleValue MODULE_DIGAMMA_BONUS_DRACONIC;
+    public static final ModConfigSpec.DoubleValue MODULE_DIGAMMA_BONUS_CHAOTIC;
+    public static final ModConfigSpec.DoubleValue MAX_DIGAMMA_RESISTANCE;
 
     // --- energy -----------------------------------------------------------
     public static final ModConfigSpec.LongValue MIN_ENERGY_FOR_PROTECTION;
@@ -62,10 +72,31 @@ public final class AddonConfig {
                 .defineInRange("maxModuleBonus", 1.5D, 0.0D, 10.0D);
         MAX_TOTAL_RESISTANCE = b.comment("Upper limit for the total resistance added by this addon (base + modules).",
                                          "The total resistance shown by the NTM geiger can still be higher from NTM gear itself.")
-                .defineInRange("maxTotalResistance", 3.0D, 0.0D, 10.0D);
+                .defineInRange("maxTotalResistance", 3.0D, 0.0D, 100.0D);
+        CHAOTIC_FULL_RAD_IMMUNITY = b.comment("When a Chaotic chestpiece has a Chaotic Radiation Shield module installed and is powered,",
+                                              "radiation protection becomes full 100% (dose multiplier effectively zero).")
+                .define("chaoticFullRadImmunity", true);
         NO_ENERGY_RESISTANCE_SCALE = b.comment("Multiplier for base + module resistance when the chestpiece has less energy than minEnergyForProtection.",
                                                "0.0 = radiation protection turns off completely without energy, 1.0 = always fully active.")
                 .defineInRange("noEnergyResistanceScale", 0.0D, 0.0D, 1.0D);
+        b.pop();
+
+        b.comment("NTM digamma resistance: fraction of incoming digamma removed (0.8 = 80% less digamma).",
+                  "Applied to every digamma gain from NTM (hazards, contamination, direct sources).").push("digamma");
+        BASE_DIGAMMA_WYVERN = b.comment("Base digamma resistance of a worn Wyvern chestpiece (0.5 = 50%).")
+                .defineInRange("baseDigammaWyvern", 0.5D, 0.0D, 1.0D);
+        BASE_DIGAMMA_DRACONIC = b.comment("Base digamma resistance of a worn Draconic chestpiece (0.65 = 65%).")
+                .defineInRange("baseDigammaDraconic", 0.65D, 0.0D, 1.0D);
+        BASE_DIGAMMA_CHAOTIC = b.comment("Base digamma resistance of a worn Chaotic chestpiece (0.8 = 80%).")
+                .defineInRange("baseDigammaChaotic", 0.8D, 0.0D, 1.0D);
+        MODULE_DIGAMMA_BONUS_WYVERN = b.comment("Digamma resistance added by each Wyvern Digamma Shield module (0.1 = +10%).")
+                .defineInRange("moduleDigammaBonusWyvern", 0.1D, 0.0D, 1.0D);
+        MODULE_DIGAMMA_BONUS_DRACONIC = b.comment("Digamma resistance added by each Draconic Digamma Shield module (0.15 = +15%).")
+                .defineInRange("moduleDigammaBonusDraconic", 0.15D, 0.0D, 1.0D);
+        MODULE_DIGAMMA_BONUS_CHAOTIC = b.comment("Digamma resistance added by each Chaotic Digamma Shield module (0.2 = +20%).")
+                .defineInRange("moduleDigammaBonusChaotic", 0.2D, 0.0D, 1.0D);
+        MAX_DIGAMMA_RESISTANCE = b.comment("Upper limit for total digamma resistance (1.0 = full immunity).")
+                .defineInRange("maxDigammaResistance", 1.0D, 0.0D, 1.0D);
         b.pop();
 
         b.comment("Energy (Redstone Flux equivalent \"OP\") consumed by the protection.").push("energy");
@@ -86,7 +117,7 @@ public final class AddonConfig {
                 .defineInRange("ntmDamageMultiplier", 0.5D, 0.0D, 1.0D);
         RADIATION_DAMAGE_TYPES = b.comment("hbm damage type ids treated as \"radiation\" for radiationDamageMultiplier.")
                 .defineListAllowEmpty("radiationDamageTypes",
-                        List.of("hbm:radiation", "hbm:nuclear_blast", "hbm:tau_blast", "hbm:pink_cloud", "hbm:cloud", "hbm:taint"),
+                        List.of("hbm:radiation", "hbm:nuclear_blast", "hbm:tau_blast", "hbm:pink_cloud", "hbm:cloud", "hbm:taint", "hbm:digamma"),
                         () -> "hbm:radiation",
                         o -> o instanceof String s && s.contains(":"));
         b.pop();
@@ -123,6 +154,14 @@ public final class AddonConfig {
     }
 
     public static int get(ModConfigSpec.IntValue value, int fallback) {
+        try {
+            return value.get();
+        } catch (Exception e) {
+            return fallback;
+        }
+    }
+
+    public static boolean get(ModConfigSpec.BooleanValue value, boolean fallback) {
         try {
             return value.get();
         } catch (Exception e) {

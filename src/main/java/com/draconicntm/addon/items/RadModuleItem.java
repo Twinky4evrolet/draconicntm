@@ -12,20 +12,31 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /**
- * Module item for the radiation shield modules. Adds a short description line below the
- * stat block that {@link ModuleItem} already renders.
+ * Module item for the radiation / digamma shield modules. Adds a short description line
+ * below the stat block that {@link ModuleItem} already renders.
  */
 public class RadModuleItem extends ModuleItem<RadData> {
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    private final boolean digamma;
+
     public RadModuleItem(Supplier<? extends Module<?>> moduleSupplier) {
+        this(moduleSupplier, false);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public RadModuleItem(Supplier<? extends Module<?>> moduleSupplier, boolean digamma) {
         super((Supplier) moduleSupplier);
+        this.digamma = digamma;
     }
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
-        tooltip.add(Component.translatable("module.draconicntm.rad_shield.desc").withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("module.draconicntm.rad_shield.install")
-                .withStyle(ChatFormatting.DARK_GRAY));
+        if (digamma) {
+            tooltip.add(Component.translatable("module.draconicntm.digamma_shield.desc").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.translatable("module.draconicntm.digamma_shield.install").withStyle(ChatFormatting.DARK_GRAY));
+        } else {
+            tooltip.add(Component.translatable("module.draconicntm.rad_shield.desc").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.translatable("module.draconicntm.rad_shield.install").withStyle(ChatFormatting.DARK_GRAY));
+        }
     }
 }

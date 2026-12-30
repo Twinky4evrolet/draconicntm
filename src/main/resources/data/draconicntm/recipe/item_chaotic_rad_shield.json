@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "#": {
-      "tag": "c:ingots/netherite"
+      "item": "minecraft:netherite_ingot"
     },
     "A": {
       "item": "draconicntm:item_draconic_rad_shield"
@@ -12,7 +12,7 @@
       "item": "draconicevolution:chaotic_core"
     },
     "I": {
-      "item": "hbm:plate_euphemium"
+      "item": "minecraft:nether_star"
     }
   },
   "pattern": [
@@ -25,3 +25,4 @@
     "id": "draconicntm:item_chaotic_rad_shield"
   }
 }
+

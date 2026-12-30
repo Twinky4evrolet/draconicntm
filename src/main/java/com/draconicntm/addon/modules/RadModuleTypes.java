@@ -14,4 +14,8 @@ public final class RadModuleTypes {
     /** Radiation shielding for DE modular chestpieces (uses the default grid entity). */
     public static final ModuleType<RadData> RAD_PROTECTION =
             new ModuleTypeImpl<>("rad_protection", 1, 1, ModuleCategory.CHESTPIECE);
+
+    /** Digamma shielding for DE modular chestpieces. */
+    public static final ModuleType<RadData> DIGAMMA_PROTECTION =
+            new ModuleTypeImpl<>("digamma_protection", 1, 1, ModuleCategory.CHESTPIECE);
 }

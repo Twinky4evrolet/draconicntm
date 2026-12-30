@@ -1,152 +1,124 @@
-# Draconic NTM: Rad Shielding
+# Draconic NTM: Rad Shielding (v1.1.0)
 
-Неофициальный аддон-мод совместимости **Draconic Evolution × NTM: Decentralized Edition**
-(Minecraft **1.21.1**, **NeoForge 21.1.x**, Java 21). ModId: `draconicntm`. Лицензия: **MIT**.
+Аддон-совместимость между **Draconic Evolution** и **NTM: Decentralized Edition** (modid `hbm`)
+для Minecraft **1.21.1**, NeoForge 21.1.x, Java 21. ModId: `draconicntm`. Лицензия: MIT.
 
-## Что делает мод
+## Что делает
 
-1. **Радиационная защита от NTM.** Нагрудники Draconic Evolution (Wyvern / Draconic / Chaotic
-   chestpiece) получают сопротивление радиации NTM. NTM умножает каждую дозу радиации на
-   `10^-resistance`, поэтому:
-   - базовая защита тира (по умолчанию): Wyvern `0.4` (~60% дозы блокируется),
-     Draconic `0.7` (~80%), Chaotic `1.1` (~92%);
-   - сопротивление суммируется с любой штатной NTM-защитой и учитывается **всеми** системами NTM:
-     накопление радов (`ContaminationUtil.contaminate`), счётчик Гейгера (`geiger.playerRes`),
-     урон от накопленной радиации и т.д. Это реализовано точечным mixin'ом в
-     `com.hbm.handler.HazmatRegistry#getResistance(LivingEntity)`;
-   - защита **энергозависима**: пока в нагруднике меньше `minEnergyForProtection` OP,
-     бонус модулей отключается, а базовая защита умножается на
-     `noEnergyResistanceScale` (по умолчанию 0 — защита выключается полностью).
-2. **Новые модули DE.** Три модуля для модульной сетки нагрудника (категория CHESTPIECE,
-   тип `rad_protection`): Wyvern / Draconic / Chaotic Radiation Shield. Модули:
-   - регистрируются в штатном реестре модулей DE (`draconicevolution:modules`), поэтому
-     устанавливаются в модульный стол/инвентарь DE, синхронизируются на клиент, сериализуются
-     вместе с нагрудником и отображаются в списке «supported modules» интерфейса DE;
-   - дают бонус к сопротивлению (0.3 / 0.5 / 0.9 по умолчанию), суммируются с базой,
-     но ограничены потолком `maxModuleBonus` и общим потолком `maxTotalResistance`;
-   - видны в тултипе модуля (заблокированный процент и расход энергии) и в тултипе нагрудника;
-   - имеют собственные текстуры 16×16 (сгенерированы кодом, `tools/gen_textures.py`);
-   - крафтятся из предметов DE и NTM (рецепты ниже).
-3. **Усиление брони против NTM.** Прямой урон с типом урона из namespace `hbm`
-   (радиационный урон при 1000 рад, ядерные взрывы, оружие NTM и т.п.) при активной защите
-   умножается на `radiationDamageMultiplier` (по умолчанию 0.1) для радиационных типов и
-   `ntmDamageMultiplier` (0.5) для остальных; за каждый поглощённый очко урона нагрудник
-   отдаёт `energyPerDamagePointAbsorbed` OP. При нехватке энергии множители не применяются.
-   Штатный щит DE (Shield Control) продолжает работать как раньше и расходует свою энергию.
-4. **Пассивный расход энергии.** Пока игрок находится в заражённой зоне (доза NTM в чанке
-   или rad-буфер игрока выше порогов) и защита активна, нагрудник теряет
-   `energyPerSecondWhileIrradiated` OP в секунду.
-
-Броня **не** становится бессмертной: сопротивление лишь уменьшает дозу экспоненциально
-(остаток всегда проходит), прямой урон лишь умножается, при пустой батарее защита отключается,
-а полного иммунитета NTM-типов (HAZMAT/SEALED full-suit) аддон сознательно **не** даёт.
+1. **Радиационная защита от нагрудников DE (работает и в Curios).**
+   Надетый модульный нагрудник DE (Wyvern / Draconic / Chaotic) даёт сопротивление радиации NTM
+   через mixin в `HazmatRegistry.getResistance(LivingEntity)`. Нагрудник ищется сначала в
+   ванильном слоте CHEST, затем в любом активном слоте Curios (`CuriosApi.findFirstCurio`,
+   Curios — опциональная зависимость). NTM умножает дозу на `10^-resistance`:
+   - база: Wyvern `0.4` (~60%), Draconic `0.7` (~80%), Chaotic `1.1` (~92%);
+   - бонус модулей: `0.3 / 0.5 / 0.9` за модуль, суммарно не более `maxModuleBonus = 1.5`,
+     общий предел `maxTotalResistance = 3.0`;
+   - **Chaotic chestpiece + Chaotic Radiation Shield = 100%** (`chaoticFullRadImmunity = true`):
+     сопротивление считается равным 100 (доза умножается на 10^-100, т.е. ноль);
+   - без энергии (`< minEnergyForProtection`, по умолчанию 200 OP) защита отключается
+     (`noEnergyResistanceScale = 0.0`), включая спецслучай 100%.
+2. **Защита от дигаммы (80% база + модули).**
+   Каждое получение дигаммы NTM проходит через `HbmLivingProps.incrementDigamma`; mixin
+   масштабирует прирост на `1 - resistance`:
+   - база: Wyvern `50%`, Draconic `65%`, Chaotic `80%`;
+   - модули Wyvern / Draconic / Chaotic Digamma Shield: `+10% / +15% / +20%` каждый,
+     суммарный предел `maxDigammaResistance = 1.0` (полный иммунитет);
+   - без энергии защита от дигаммы, как и радиационная, отключается.
+   Прямой урон `hbm:digamma` дополнительно режется обработчиком урона (см. п.4).
+3. **Шесть модулей DE** (регистрируются в `draconicevolution:modules`, ставятся в сетку
+   модулей в нагрудник, отображаются в DE-вкладке «modules» и в собственной вкладке):
+   Radiation Shield и Digamma Shield для Wyvern / Draconic / Chaotic.
+   Расход энергии — `energyPerSecondWhileIrradiated` (по умолчанию 40 OP/с) на нагрудник.
+4. **Срез урона NTM.** `LivingDamageEvent.Pre` для любых источников с namespace `hbm`, пока
+   нагрудник запитан: радиационные типы (`hbm:radiation`, `nuclear_blast`, `tau_blast`,
+   `pink_cloud`, `cloud`, `taint`, `digamma`) умножаются на `radiationDamageMultiplier` (0.1 = -90%),
+   остальные — на `ntmDamageMultiplier` (0.5 = -50%). За каждую поглощённую единицу урона
+   списывается `energyPerDamagePointAbsorbed` OP. В заражённой зоне (или при наличии rad-буфера)
+   дополнительно тратится `energyPerSecondWhileIrradiated` OP/с.
+5. **Тултип нагрудника** в инвентаре показывает:
+   - «☢ Блокировка радиации NTM: N%» (для связки Chaotic + Chaotic модуль — 100%);
+   - «☣ Защита от дигаммы NTM: N%»;
+   - статус «Активна / Отключена: нет энергии»;
+   - вклад радиационных модулей и модулей от дигаммы (если установлены);
+   - «Срез радиационного урона NTM: -90%» и «Срез прочего урона NTM: -50%»
+     (значения берутся из конфига; без энергии — 0%).
 
 ## Рецепты
 
-Все три рецепта — shaped `3×3` вида `#I# / ABA / #I#`:
+Все рецепты — `3x3` shaped `#I# / ABA / #I#` и используют **только Draconic Evolution,
+ванильный Minecraft и собственные модули аддона** (никаких предметов NTM):
 
-| Модуль | `#` | `I` | `A` | `B` |
+| Предмет | `#` | `I` | `A` | `B` |
 |---|---|---|---|---|
-| Wyvern Radiation Shield | тег `c:ingots/draconium` | `hbm:plate_lead` | `hbm:gas_mask_filter` | `draconicevolution:module_core` |
-| Draconic Radiation Shield | тег `c:ingots/draconium_awakened` | `hbm:ingot_schrabidium` | Wyvern Radiation Shield | `draconicevolution:awakened_core` |
-| Chaotic Radiation Shield | тег `c:ingots/netherite` | `hbm:plate_euphemium` | Draconic Radiation Shield | `draconicevolution:chaotic_core` |
+| Wyvern Radiation Shield | тег `c:ingots/draconium` | `minecraft:ghast_tear` | `minecraft:iron_block` | `draconicevolution:module_core` |
+| Draconic Radiation Shield | тег `c:ingots/draconium_awakened` | `minecraft:diamond_block` | Wyvern Radiation Shield | `draconicevolution:awakened_core` |
+| Chaotic Radiation Shield | `minecraft:netherite_ingot` | `minecraft:nether_star` | Draconic Radiation Shield | `draconicevolution:chaotic_core` |
+| Wyvern Digamma Shield | тег `c:ingots/draconium` | `minecraft:amethyst_block` | `minecraft:ender_eye` | `draconicevolution:wyvern_core` |
+| Draconic Digamma Shield | тег `c:ingots/draconium_awakened` | `minecraft:end_crystal` | Wyvern Digamma Shield | `draconicevolution:awakened_core` |
+| Chaotic Digamma Shield | `minecraft:netherite_ingot` | `minecraft:sculk_shrieker` | Draconic Digamma Shield | `draconicevolution:chaotic_core` |
 
 ## Конфиг
 
-`config/draconicntm-common.toml` (тип COMMON):
+`config/draconicntm-common.toml` (COMMON). Основные параметры:
 
-| Секция | Параметр | По умолчанию | Смысл |
+| Секция | Параметр | По умолчанию | Описание |
 |---|---|---|---|
-| resistance | `baseWyvern` / `baseDraconic` / `baseChaotic` | 0.4 / 0.7 / 1.1 | базовое сопротивление тира |
-| resistance | `moduleBonusWyvern` / `moduleBonusDraconic` / `moduleBonusChaotic` | 0.3 / 0.5 / 0.9 | бонус одного модуля |
-| resistance | `maxModuleBonus` | 1.5 | потолок суммы бонусов модулей |
-| resistance | `maxTotalResistance` | 3.0 | потолок суммарного сопротивления аддона |
+| resistance | `baseWyvern` / `baseDraconic` / `baseChaotic` | 0.4 / 0.7 / 1.1 | база радиации по тирам |
+| resistance | `moduleBonusWyvern` / `moduleBonusDraconic` / `moduleBonusChaotic` | 0.3 / 0.5 / 0.9 | бонус радиационного модуля |
+| resistance | `maxModuleBonus` / `maxTotalResistance` | 1.5 / 3.0 | пределы бонуса и суммы |
+| resistance | `chaoticFullRadImmunity` | true | Chaotic + Chaotic rad-модуль = 100% |
 | resistance | `noEnergyResistanceScale` | 0.0 | множитель защиты без энергии |
-| energy | `minEnergyForProtection` | 200 | порог активности защиты, OP |
-| energy | `energyPerSecondWhileIrradiated` | 40 | расход OP/с в заражённой зоне |
-| energy | `energyPerDamagePointAbsorbed` | 25 | расход OP за очко поглощённого урона |
-| damage | `radiationDamageMultiplier` | 0.1 | множитель радиационного урона NTM |
-| damage | `ntmDamageMultiplier` | 0.5 | множитель прочего урона NTM |
-| damage | `radiationDamageTypes` | hbm:radiation, hbm:nuclear_blast, hbm:tau_blast, hbm:pink_cloud, hbm:cloud, hbm:taint | какие типы урона считать радиационными |
-| detection | `irradiatedZoneRadPerSecond` | 0.001 | порог дозы зоны для «активной» защиты |
-| detection | `irradiatedPlayerRadBuffer` | 0.001 | порог rad-буфера игрока |
-| detection | `drainCheckIntervalTicks` | 20 | период проверки/списания |
+| digamma | `baseDigammaWyvern` / `Draconic` / `Chaotic` | 0.5 / 0.65 / 0.8 | база защиты от дигаммы |
+| digamma | `moduleDigammaBonusWyvern` / `Draconic` / `Chaotic` | 0.1 / 0.15 / 0.2 | бонус модуля от дигаммы |
+| digamma | `maxDigammaResistance` | 1.0 | предел (1.0 = иммунитет) |
+| energy | `minEnergyForProtection` | 200 | минимальная энергия для активности |
+| energy | `energyPerSecondWhileIrradiated` | 40 | OP/с в заражённой зоне |
+| energy | `energyPerDamagePointAbsorbed` | 25 | OP за единицу поглощённого урона |
+| damage | `radiationDamageMultiplier` / `ntmDamageMultiplier` | 0.1 / 0.5 | срез радиационного / прочего урона NTM |
+| damage | `radiationDamageTypes` | 7 типов hbm | список радиационных damage type id |
+| detection | `irradiatedZoneRadPerSecond` / `irradiatedPlayerRadBuffer` / `drainCheckIntervalTicks` | 0.001 / 0.001 / 20 | детект облучения и период проверки |
 
-## Как собрать
-
-Нужны JDK 21 и Gradle 8.10.2+ (в контейнере уже есть):
+## Сборка
 
 ```bash
 cd /work/addon
-./gradlew build          # или: gradle build
-# результат: build/libs/draconicntm-1.0.0.jar
+./gradlew build --offline   # результат: build/libs/draconicntm-1.1.0.jar
 ```
 
-Сборка использует ModDevGradle 2.0.152 и NeoForge 21.1.266. DE / BrandonsCore / NTM / CCL
-подключаются как `compileOnly` прямо из `/work/modpack/mods` и **не** бандлятся в jar.
+ModDevGradle 2.0.152, NeoForge 21.1.266. DE / BrandonsCore / NTM / CCL / Curios подключены
+как `compileOnly` из `/work/modpack/mods` и в jar не входят.
 
-## Как установить в сборку
+## Установка
 
-1. Скопировать `draconicntm-1.0.0.jar` в папку `mods/` сборки (рядом с
-   `Draconic-Evolution-*.jar` и `ntm-decentralized-*.jar`).
-2. Запустить игру. Мод требует `draconicevolution [3.1.4,)` и `hbm [1.0.0-beta.16,)` —
-   при отсутствии любого из них NeoForge не даст загрузиться (dependency screen), краша нет.
-3. Готово. Проверить можно так:
-   - надеть DE-нагрудник, зарядить его;
-   - в тултипе нагрудника появится строка «☢ NTM Radiation Blocked: …%»;
-   - в игре ввести команды NTM (гейгер): в строке `playerRes` появится сопротивление от DE-брони;
-   - поставить в нагрудник модуль через модульный стол DE и убедиться, что процент вырос.
+1. Скопировать `draconicntm-1.1.0.jar` в папку `mods/` сборки (старый `draconicntm-1.0.0.jar` удалить).
+2. Запустить игру. Зависимости `draconicevolution [3.1.4,)` и `hbm [1.0.0-beta.16,)` обязательны,
+   `curios [9.0.0,)` — опционален.
+3. Проверка:
+   - нагрудник Chaotic + Chaotic Radiation Shield: в тултипе `100%`, радиация не растёт;
+   - нагрудник надет в слот Curios: защита работает так же;
+   - дигамма: база Chaotic `80%` + модули `+10/15/20%`, в тултипе «Защита от дигаммы NTM»;
+   - тултип показывает срезы урона NTM;
+   - рецепты модулей находятся в JEI и крафтятся без предметов NTM.
 
-## Как это работает (кратко о реализации)
+## Технические заметки
 
-- **Mixin** (единственный): `HazmatRegistryMixin` → `@Inject(RETURN)` в
-  `HazmatRegistry.getResistance(LivingEntity)`, добавляет сопротивление DE-экипировки.
-  Сигнатура сверена с jar NTM через `javap`. Если NTM изменит сигнатуру, инъекция тихо
-  не применится (`require = 0`) — аддон продолжит работать без rad-защиты.
-- **Регистрация модулей**: `DeferredRegister` в кастомный реестр `draconicevolution:modules`
-  + `DeferredRegister` предметов в своём namespace; capability `DECapabilities.Module.ITEM`
-  регистрируется для моих предметов в `RegisterCapabilitiesEvent`... — точнее, предметы
-  `RadModuleItem` наследуют `ModuleItem` и реализуют `ModuleProvider`, а capability
-  регистрируется моим обработчиком `RegisterCapabilitiesEvent` (см. `RadModuleData`).
-- **Текстуры**: мод регистрируется как module-provider (`DraconicAPI.addModuleProvider`),
-  поэтому текстуры из `assets/draconicntm/textures/module/*.png` сшиваются в атлас модулей DE,
-  а те же спрайты используются в item-моделях поверх рамок DE.
-- **Урон NTM**: `LivingDamageEvent.Pre` — если damage type из namespace `hbm` и нагрудник
-  заряжен, урон уменьшается, энергия списывается.
-- **Расход в заражённой зоне**: `EntityTickEvent.Post` раз в `drainCheckIntervalTicks`
-  проверяет `RadiationSystemNT.doseAt(...)` и rad-буфер игрока.
+- Mixin-конфиг `draconicntm.mixins.json` (`defaultRequire: 0`):
+  `HazmatRegistryMixin` (радиация) и `HbmLivingPropsMixin` (дигамма).
+  Сигнатуры сверены через `javap` с jar NTM beta.16:
+  `HazmatRegistry.getResistance(LivingEntity)F`,
+  `HbmLivingProps.incrementDigamma(LivingEntity, double)V`, `setDigamma/getDigamma`.
+- `RadCompat` — единая точка расчёта защиты (энергия, 100% спецслучай, дигамма).
+- `CuriosCompat` грузится только при наличии мода `curios` (`ModList.isLoaded`).
+- Модули — `ModuleImpl` + `ModuleTypeImpl`, capability `DECapabilities.Module.ITEM`,
+  текстуры-провайдер `DraconicAPI.addModuleProvider("draconicntm")`.
+- Тултипы используют только `AddonConfig` + `RadCompat`, поэтому всегда совпадают с фактическими числами.
 
-## Что проверено сборкой, а что нужно проверить в игре
+## Осознанные ограничения
 
-**Проверено:**
-- проект собирается `./gradlew build` без ошибок и без warning'ов; jar содержит классы, ресурсы,
-  `META-INF/neoforge.mods.toml` (TOML валиден, зависимости от neoforge/minecraft/draconicevolution/hbm
-  + таблица `[[mixins]]`), `draconicntm.mixins.json`, manifest-атрибут `MixinConfigs`;
-- все JSON в jar парсятся; версии классов — Java 21 (major 65);
-- сигнатуры NTM/DE API, использованные в коде, сверены с реальными jar (javap/декомпиляция):
-  `HazmatRegistry.getResistance(LivingEntity)F`, `RadiationSystemNT.doseAt(ServerLevel, BlockPos)D`,
-  `HbmLivingProps.getRadBuf(LivingEntity)D`, `ModuleHost.getModuleData/...`,
-  `ModuleImpl`/`ModuleTypeImpl`/`ModuleItem`, реестр `hbm:hazmat_protection` и др.;
-- оффлайн smoke-тесты на реальном classpath (MC 1.21.1 + NeoForge 21.1.266 + DE + BC + NTM):
-  все классы аддона линкуются (`Class.forName(..., false)` — 12/12 без ошибок),
-  `RadData.combine`/тултипы корректны, `ModuleTypeImpl`/`ModuleImpl` создаются так же, как
-  при регистрации, `ModConfigSpec` строится и safe-getter'ы возвращают дефолты до загрузки конфига;
-- байткод mixin-хендлера проверен: `static (LivingEntity, CallbackInfoReturnable)V` — точное
-  соответствие цели `getResistance(Lnet/minecraft/world/entity/LivingEntity;)F`.
-
-**Нужно проверить в живой игре** (в контейнере нет дисплея и полного клиента):
-- загрузка мода вместе с DE + NTM в сборке;
-- установка модулей в модульный стол DE, отображение текстур в сетке и в инвентаре;
-- значения в гейгере NTM при надетом нагруднике; отключение защиты при разряде нагрудника;
-- списание энергии в заражённой зоне и при поглощении урона;
-- крафты (рецепты валидны по id, но в игре их стоит перепроверить глазами).
-
-## Известные осознанные ограничения
-
-- Полного «иммунитета костюма» (NTM `suit_protection`, HAZMAT/SEALED) для DE-брони нет:
-  система NTM проверяет точный набор предметов костюма и не даёт точки для энергозависимой
-  интеграции; вместо этого DE-броня получает сильное *сопротивление* + снижение прямого урона.
-- `ContaminationType.RAD_BYPASS` у NTM по определению игнорирует сопротивление брони —
-  так задумано в самом NTM (например, плотный радон в замкнутом объёме); аддон это не обходит.
-- Тултип-статус считается на клиенте из синхронизированных данных стека; в редких случаях
-  рассинхрона может показать устаревший заряд.
+- Полный HAZMAT/SEALED-иммунитет NTM (data-компонент `hbm:suit_protection`) не выдаётся:
+  `ContaminationType.RAD_BYPASS` и жёсткие проверки костюма в NTM по-прежнему обходят защиту.
+- Защита от дигаммы — процентное снижение прироста, а не флаг полного иммунитета; при
+  `maxDigammaResistance = 1.0` и достаточном числе модулей достигается 100%.
+- Mixin-и с `require = 0`: при смене версии NTM инжекторы могут не примениться — тогда
+  защита просто перестанет работать, ошибок загрузки не будет.
+- В контейнере нет запущенного клиента Minecraft: сборка проверена Gradle, игровая проверка — на пользователе.

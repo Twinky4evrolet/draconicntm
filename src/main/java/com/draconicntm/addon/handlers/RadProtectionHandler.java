@@ -111,7 +111,7 @@ public final class RadProtectionHandler {
 
     private static boolean isRadiationDamage(DamageSource source) {
         List<? extends String> ids = AddonConfig.get(AddonConfig.RADIATION_DAMAGE_TYPES,
-                List.of("hbm:radiation", "hbm:nuclear_blast", "hbm:tau_blast", "hbm:pink_cloud", "hbm:cloud", "hbm:taint"));
+                List.of("hbm:radiation", "hbm:nuclear_blast", "hbm:tau_blast", "hbm:pink_cloud", "hbm:cloud", "hbm:taint", "hbm:digamma"));
         return source.typeHolder().unwrapKey()
                 .map(key -> {
                     ResourceLocation loc = key.location();

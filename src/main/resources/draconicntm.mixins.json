@@ -4,7 +4,8 @@
   "package": "com.draconicntm.addon.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "HazmatRegistryMixin"
+    "HazmatRegistryMixin",
+    "HbmLivingPropsMixin"
   ],
   "client": [],
   "server": [],

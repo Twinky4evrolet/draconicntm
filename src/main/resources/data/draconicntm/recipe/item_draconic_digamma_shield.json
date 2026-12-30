@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:ingots/draconium_awakened"
+    },
+    "A": {
+      "item": "draconicntm:item_wyvern_digamma_shield"
+    },
+    "B": {
+      "item": "draconicevolution:awakened_core"
+    },
+    "I": {
+      "item": "minecraft:end_crystal"
+    }
+  },
+  "pattern": [
+    "#I#",
+    "ABA",
+    "#I#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicntm:item_draconic_digamma_shield"
+  }
+}

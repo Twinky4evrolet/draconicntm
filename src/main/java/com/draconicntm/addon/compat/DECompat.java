@@ -18,13 +18,21 @@ import net.minecraft.world.item.ItemStack;
 public final class DECompat {
     private DECompat() {}
 
-    /** @return the worn DE modular chestpiece (any tier) or {@link ItemStack#EMPTY}. */
+    /**
+     * @return the worn DE modular chestpiece (any tier): vanilla chest slot first,
+     *         otherwise any active Curios slot, or {@link ItemStack#EMPTY}.
+     */
     public static ItemStack getWornChestpiece(LivingEntity entity) {
         ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
-        if (!chest.isEmpty() && chest.getItem() instanceof IModularArmor) {
+        if (isModularArmor(chest)) {
             return chest;
         }
-        return ItemStack.EMPTY;
+        ItemStack curio = CuriosCompat.findModularArmor(entity);
+        return isModularArmor(curio) ? curio : ItemStack.EMPTY;
+    }
+
+    private static boolean isModularArmor(ItemStack stack) {
+        return !stack.isEmpty() && stack.getItem() instanceof IModularArmor;
     }
 
     /** @return the OP storage of the chestpiece, or null if it has none. */
@@ -32,13 +40,18 @@ public final class DECompat {
         return chestpiece.getCapability(CapabilityOP.ITEM);
     }
 
-    /** @return combined {@link RadData} of all installed rad shield modules, or null. */
+    /** @return combined {@link RadData} of all installed rad/digamma shield modules, or null. */
     public static RadData getRadModuleData(ItemStack chestpiece) {
         try (ModuleHost host = DECapabilities.getHost(chestpiece)) {
             if (host == null) {
                 return null;
             }
-            return host.getModuleData(com.draconicntm.addon.modules.RadModuleTypes.RAD_PROTECTION);
+            RadData rad = host.getModuleData(com.draconicntm.addon.modules.RadModuleTypes.RAD_PROTECTION);
+            RadData digamma = host.getModuleData(com.draconicntm.addon.modules.RadModuleTypes.DIGAMMA_PROTECTION);
+            if (rad == null) {
+                return digamma;
+            }
+            return digamma == null ? rad : rad.combine(digamma);
         }
     }
 }

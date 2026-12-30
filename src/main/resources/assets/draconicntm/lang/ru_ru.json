@@ -1,19 +1,30 @@
 {
-  "itemGroup.draconicntm.modules": "Draconic NTM: радиационные модули",
+  "itemGroup.draconicntm.modules": "Draconic NTM: радиация и дигамма",
 
   "item.draconicntm.item_wyvern_rad_shield": "Виверновский радиационный щит",
   "item.draconicntm.item_draconic_rad_shield": "Драконий радиационный щит",
   "item.draconicntm.item_chaotic_rad_shield": "Хаотический радиационный щит",
+  "item.draconicntm.item_wyvern_digamma_shield": "Виверновский щит от дигаммы",
+  "item.draconicntm.item_draconic_digamma_shield": "Драконий щит от дигаммы",
+  "item.draconicntm.item_chaotic_digamma_shield": "Хаотический щит от дигаммы",
 
   "module_type.draconicntm.rad_protection.name": "Радиационная защита",
+  "module_type.draconicntm.digamma_protection.name": "Защита от дигаммы",
 
   "module.draconicntm.rad_resistance": "Блокировка радиации NTM",
+  "module.draconicntm.digamma_resistance": "Блокировка дигаммы NTM",
   "module.draconicntm.rad_drain": "Расход энергии",
   "module.draconicntm.rad_shield.desc": "Защищает владельца от радиации HBM's Nuclear Tech.",
   "module.draconicntm.rad_shield.install": "Устанавливается в нагрудник Draconic Evolution.",
+  "module.draconicntm.digamma_shield.desc": "Защищает владельца от дигаммы HBM's Nuclear Tech.",
+  "module.draconicntm.digamma_shield.install": "Устанавливается в нагрудник Draconic Evolution.",
 
   "tooltip.draconicntm.rad_resistance": "☢ Блокировка радиации NTM: %s",
+  "tooltip.draconicntm.digamma_resistance": "☣ Защита от дигаммы NTM: %s",
   "tooltip.draconicntm.module_bonus": "  Радиационные модули: %s",
+  "tooltip.draconicntm.digamma_module_bonus": "  Модули от дигаммы: %s",
+  "tooltip.draconicntm.damage_rad": "  Срез радиационного урона NTM: -%s",
+  "tooltip.draconicntm.damage_other": "  Срез прочего урона NTM: -%s",
   "tooltip.draconicntm.status_active": "✔ Активна (питается от энергии нагрудника)",
   "tooltip.draconicntm.status_no_energy": "✖ Отключена: нет энергии в нагруднике"
 }

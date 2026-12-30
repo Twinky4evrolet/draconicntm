@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:ingots/draconium"
+    },
+    "A": {
+      "item": "minecraft:ender_eye"
+    },
+    "B": {
+      "item": "draconicevolution:wyvern_core"
+    },
+    "I": {
+      "item": "minecraft:amethyst_block"
+    }
+  },
+  "pattern": [
+    "#I#",
+    "ABA",
+    "#I#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "draconicntm:item_wyvern_digamma_shield"
+  }
+}
